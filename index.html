@@ -2,954 +2,778 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KlabSoft</title>
-<meta name="description" content="KlabSoft · KnowledgeLab Software. Soluciones de software para empresas: sistemas a medida, automatización de tareas y control de calidad.">
-
-<!-- Tipografías: display con carácter, cuerpo legible y monoespaciada para el código -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klab Soft · Software, sitios web y apps a medida</title>
+<meta name="description" content="Klab Soft (KnowledgeLab Software): sitios web, apps, software a medida, tiendas online y automatización con IA. Testing profesional en cada entrega. Sitios web desde USD 180.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Klab Soft · KnowledgeLab Software">
+<meta property="og:description" content="Sitios web, apps y software a medida con testing profesional incluido. Sitios web desde USD 180.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06121a">
+<link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-
-<!-- Tailwind (play CDN). Para producción ver README.md: se compila a un CSS estático. -->
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        // Mismos valores que las variables de :root (en hex para que funcionen las opacidades, ej. bg-teal/15)
-        colors: {
-          fondo: '#0a1216',
-          panel: '#0f1b20',
-          panel2: '#142429',
-          linea: '#1f3238',
-          texto: '#e6f0f0',
-          suave: '#93a9ac',
-          teal: '#2bb3a8',
-          cian: '#5fd4e8',
-          indigo: '#7c83f2',
-          coral: '#f0805c',
-          ok: '#4fd18b',
-        },
-        fontFamily: {
-          display: ['"Bricolage Grotesque"', 'Segoe UI', 'system-ui', 'sans-serif'],
-          sans: ['Figtree', 'Segoe UI', 'system-ui', 'sans-serif'],
-          mono: ['"JetBrains Mono"', 'Consolas', 'ui-monospace', 'monospace'],
-        },
-      },
-    },
-  };
-</script>
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.webp">
 <style>
-  /* Concepto: "laboratorio nocturno". Fondo petróleo oscuro, el teal del logo como
-     acento principal, un glow índigo de apoyo y el coral del logo solo para detalles.
-     Layout: hero en dos columnas (mensaje + consola de pruebas), secciones en grilla. */
-  :root {
-    --fondo: #0a1216;     /* petróleo casi negro, con tinte del teal */
-    --panel: #0f1b20;
-    --panel-2: #142429;
-    --linea: #1f3238;
-    --texto: #e6f0f0;
-    --suave: #93a9ac;
-    --teal: #2bb3a8;      /* teal del logo, aclarado para fondo oscuro */
-    --cian: #5fd4e8;
-    --indigo: #7c83f2;
-    --coral: #f0805c;     /* cabeza del logo */
-    --ok: #4fd18b;
-    color-scheme: dark;
-  }
-  html { scroll-behavior: smooth; }
-  body { background: var(--fondo); color: var(--texto); }
-  h1, h2, h3 { text-wrap: balance; }
-  section[id] { scroll-margin-top: 5rem; }
+:root{
+  --bg:#05111a; --bg2:#081a24; --panel:rgba(14,38,48,.55); --line:rgba(80,210,200,.16);
+  --teal:#1fa39a; --teal2:#3fe0d0; --coral:#f0735a; --coral2:#ff9a7f;
+  --text:#e8f3f4; --muted:#8ea7ae; --radius:22px;
+  --font:'Inter',system-ui,sans-serif; --display:'Sora','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--teal);color:#fff}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
+.grad{background:linear-gradient(100deg,var(--teal2) 0%,#9ff5ec 45%,var(--coral2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font:600 .78rem/1 var(--font);letter-spacing:.22em;text-transform:uppercase;color:var(--teal2)}
+.eyebrow::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--teal2))}
+.sec{position:relative;padding:clamp(80px,12vw,150px) 0}
+.sec-head{max-width:720px;margin-bottom:clamp(40px,6vw,70px)}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.4rem);margin:.9rem 0 1rem}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+.center .eyebrow::after{content:"";width:28px;height:1px;background:linear-gradient(90deg,var(--teal2),transparent)}
 
-  /* Cabecera fija que respeta el notch del teléfono */
-  .cabecera { top: env(safe-area-inset-top, 0px); }
+/* ---------- botones ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.6rem;border-radius:999px;font:600 1rem/1 var(--font);cursor:pointer;border:0;transition:transform .25s,box-shadow .3s,background .3s;will-change:transform}
+.btn-primary{background:linear-gradient(135deg,var(--coral),#ff8c6b);color:#1a0b07;box-shadow:0 10px 40px -10px rgba(240,115,90,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{box-shadow:0 14px 50px -8px rgba(240,115,90,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{background:rgba(63,224,208,.06);color:var(--text);border:1px solid rgba(63,224,208,.35);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(63,224,208,.14);border-color:var(--teal2)}
+.btn svg{width:18px;height:18px}
 
-  /* Fondo del hero: grilla técnica muy tenue + dos glows */
-  .grilla {
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--linea) 55%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--linea) 55%, transparent) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
-  }
-  .glow-teal { background: radial-gradient(circle, color-mix(in srgb, var(--teal) 30%, transparent), transparent 65%); }
-  .glow-indigo { background: radial-gradient(circle, color-mix(in srgb, var(--indigo) 26%, transparent), transparent 65%); }
+/* ---------- preloader ---------- */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s .1s,visibility .6s .1s}
+#loader.done{opacity:0;visibility:hidden}
+#loader img{width:96px;animation:breathe 1.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08);filter:drop-shadow(0 0 24px rgba(63,224,208,.6))}}
 
-  .texto-degrade {
-    background: linear-gradient(100deg, var(--teal), var(--cian) 55%, var(--indigo));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
+/* ---------- progreso + cursor ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:60;background:linear-gradient(90deg,var(--teal2),var(--coral))}
+#cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;left:0;top:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(63,224,208,.09),transparent 65%);opacity:0;transition:opacity .4s}
 
-  /* Consola de pruebas del hero */
-  .consola .linea-log { animation: aparecer .45s ease both; animation-delay: calc(var(--i) * 260ms); }
-  @keyframes aparecer { from { opacity: .15; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-  .cursor::after { content: '▍'; color: var(--teal); animation: titila 1s steps(1) infinite; }
-  @keyframes titila { 50% { opacity: 0; } }
-  .barra-progreso { transition: width .5s ease; }
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(5,17,26,.72);backdrop-filter:blur(16px) saturate(140%);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.nav .logo img{height:38px;width:auto}
+.nav ul{display:flex;gap:2rem;list-style:none}
+.nav ul a{font-size:.95rem;color:var(--muted);transition:color .25s;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--teal2);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav ul a:hover{color:var(--text)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav .btn{padding:.75rem 1.2rem;font-size:.92rem}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--text);transition:.3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:26px}
+body.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+body.menu-open .burger span:nth-child(2){top:21px;transform:rotate(-45deg)}
 
-  /* Tarjetas de servicio */
-  .servicio { transition: transform .25s ease, border-color .25s ease, background-color .25s ease; }
-  .servicio:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--teal) 55%, var(--linea)); }
-  .servicio[data-abierto="true"] { border-color: var(--teal); background: var(--panel-2); }
-  .servicio .chevron { transition: transform .25s ease; }
-  .servicio[data-abierto="true"] .chevron { transform: rotate(180deg); }
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:-30px;z-index:-3;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:75% 50%;animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{to{transform:scale(1.06)}}
+.sphere-glow{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);
+  box-shadow:0 0 60px 40px rgba(255,120,80,.35),0 0 140px 90px rgba(255,110,70,.18);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 80px 55px rgba(255,130,90,.5),0 0 190px 120px rgba(255,110,70,.25)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  linear-gradient(90deg,rgba(5,17,26,.96) 0%,rgba(5,17,26,.82) 32%,rgba(5,17,26,.15) 62%,rgba(5,17,26,0) 100%),
+  linear-gradient(0deg,var(--bg) 0%,transparent 28%)}
+#particles{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.hero-content{position:relative;max-width:700px;padding-top:90px}
+.tag{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem .95rem .5rem .55rem;border-radius:999px;background:rgba(240,115,90,.1);border:1px solid rgba(240,115,90,.35);font-size:.88rem;color:#ffd2c6;margin-bottom:1.6rem}
+.tag b{background:var(--coral);color:#1a0b07;border-radius:999px;padding:.2rem .6rem;font-size:.75rem;letter-spacing:.05em}
+.hero h1{font-size:clamp(2.4rem,min(5vw,8.5vh),4.6rem);font-weight:800;margin-bottom:1.4rem}
+.rotator{display:inline-block;position:relative;min-width:2ch}
+.rotator .caret{display:inline-block;width:3px;height:.9em;background:var(--coral);margin-left:4px;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:#b7cdd2;max-width:540px;margin-bottom:2.2rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:1rem}
+.hero-trust{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:3rem;color:var(--muted);font-size:.9rem}
+.hero-trust span{display:flex;align-items:center;gap:.5rem}
+.hero-trust i{width:8px;height:8px;border-radius:50%;background:var(--teal2);box-shadow:0 0 12px var(--teal2)}
+.scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(232,243,244,.35);border-radius:14px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:2px;background:var(--teal2);transform:translateX(-50%);animation:cue 1.8s infinite}
+@keyframes cue{to{transform:translate(-50%,14px);opacity:0}}
 
-  /* Preguntas frecuentes */
-  details summary::-webkit-details-marker { display: none; }
-  details[open] .signo { transform: rotate(45deg); }
-  .signo { transition: transform .2s ease; }
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:rgba(8,26,36,.6);overflow:hidden;padding:1.3rem 0;position:relative}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:140px;z-index:2}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.marquee::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.marquee-track{display:flex;gap:3.5rem;width:max-content;animation:marquee 38s linear infinite}
+.marquee-track span{font:600 1.05rem/1 var(--display);color:#6f8c94;white-space:nowrap;display:flex;align-items:center;gap:3.5rem}
+.marquee-track span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);opacity:.7}
+@keyframes marquee{to{transform:translateX(-50%)}}
 
-  /* Foco visible en todo lo interactivo */
-  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-    outline: 2px solid var(--cian); outline-offset: 3px; border-radius: 6px;
-  }
-  .campo { background: var(--fondo); border: 1px solid var(--linea); color: var(--texto); }
-  .campo:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 25%, transparent); }
-  .campo[aria-invalid="true"] { border-color: var(--coral); }
-  .campo option { background: var(--panel); }
+/* ---------- servicios ---------- */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;border-radius:var(--radius);background:linear-gradient(180deg,rgba(16,44,56,.7),rgba(8,24,32,.7));border:1px solid var(--line);overflow:hidden;transition:transform .2s ease-out,border-color .3s;transform-style:preserve-3d;--mx:50%;--my:50%}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(63,224,208,.14),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.card:hover{border-color:rgba(63,224,208,.45)}
+.card:hover::before{opacity:1}
+.svc-img{aspect-ratio:16/11;overflow:hidden;position:relative}
+.svc-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .svc-img img{transform:scale(1.28)}
+.svc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,24,32,1),transparent 45%)}
+.svc-body{padding:0 1.7rem 1.9rem;position:relative;margin-top:-18px;z-index:1}
+.svc-body small{font:600 .75rem/1 var(--font);color:var(--coral2);letter-spacing:.16em}
+.svc-body h3{font-size:1.38rem;margin:.6rem 0 .6rem}
+.svc-body p{color:var(--muted);font-size:.97rem}
 
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
+/* ---------- diferencial QA ---------- */
+.qa-band{position:relative;border-radius:30px;padding:clamp(36px,6vw,70px);overflow:hidden;border:1px solid rgba(240,115,90,.3);
+  background:radial-gradient(800px 300px at 90% 0%,rgba(240,115,90,.16),transparent 60%),radial-gradient(700px 300px at 0% 100%,rgba(63,224,208,.14),transparent 60%),linear-gradient(135deg,#0b2430,#071820)}
+.qa-band::after{content:"";position:absolute;inset:0;background:url(assets/bg-circuit.webp) center/cover;opacity:.35;mix-blend-mode:screen;pointer-events:none}
+.qa-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.qa-grid h2{font-size:clamp(1.9rem,4vw,3rem);margin:.9rem 0 1.1rem}
+.qa-grid p{color:#b7cdd2}
+.checks{display:grid;gap:14px}
+.check{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 1.2rem;border-radius:16px;background:rgba(5,17,26,.55);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.check svg{flex:none;width:26px;height:26px;color:var(--teal2);filter:drop-shadow(0 0 8px rgba(63,224,208,.6))}
+.check b{display:block;font-family:var(--display);font-weight:600;margin-bottom:.15rem}
+.check span{color:var(--muted);font-size:.93rem}
+
+/* ---------- proceso ---------- */
+.process-img{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);position:relative}
+.process-img video{width:100%;aspect-ratio:1280/520;object-fit:cover;display:block}
+.process-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(63,224,208,.12),transparent);transform:translateX(-100%);animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{60%,100%{transform:translateX(100%)}}
+.step.active{border-color:rgba(63,224,208,.85);box-shadow:0 0 50px -8px rgba(63,224,208,.65);transform:translateY(-6px)}
+.step:last-child.active{border-color:rgba(240,115,90,.85);box-shadow:0 0 50px -8px rgba(240,115,90,.65)}
+.step{transition:border-color .5s,box-shadow .5s,transform .5s}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:28px;position:relative}
+.step{padding:1.6rem 1.4rem;border-radius:18px;background:var(--panel);border:1px solid var(--line);position:relative;transition:border-color .5s,box-shadow .5s}
+.step.lit{border-color:rgba(63,224,208,.55);box-shadow:0 0 40px -12px rgba(63,224,208,.5)}
+.step .n{font:800 2.4rem/1 var(--display);background:linear-gradient(180deg,var(--teal2),rgba(63,224,208,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step:last-child .n{background:linear-gradient(180deg,var(--coral2),rgba(240,115,90,.15));-webkit-background-clip:text;background-clip:text}
+.step h3{font-size:1.15rem;margin:.7rem 0 .4rem}
+.step p{color:var(--muted);font-size:.93rem}
+
+/* ---------- planes ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{padding:2.2rem 1.9rem;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.plan.featured{background:linear-gradient(180deg,rgba(240,115,90,.12),rgba(14,38,48,.6));border-color:transparent;transform:translateY(-12px)}
+.plan.featured::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang,0deg),var(--coral),var(--teal2),var(--coral));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--coral);color:#1a0b07;font:700 .72rem/1 var(--font);letter-spacing:.12em;padding:.45rem .9rem;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:1.3rem}
+.plan .desc{color:var(--muted);font-size:.95rem;margin:.4rem 0 1.4rem}
+.price{font:800 2.6rem/1 var(--display);margin-bottom:.3rem}
+.price small{font:500 .95rem var(--font);color:var(--muted);margin-right:.35rem}
+.price.alt{font-size:1.9rem}
+.plan ul{list-style:none;margin:1.5rem 0 2rem;display:grid;gap:.7rem;flex:1}
+.plan li{display:flex;gap:.65rem;font-size:.95rem;color:#c6d8dc}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(63,224,208,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233fe0d0' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.plan .btn{justify-content:center}
+
+/* ---------- portfolio ---------- */
+.showcase{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line);min-height:440px;display:flex;align-items:flex-end}
+.showcase img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.showcase:hover img{transform:scale(1.04)}
+.showcase::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,17,26,.95) 5%,rgba(5,17,26,.2) 55%,transparent)}
+.showcase-text{position:relative;z-index:1;padding:clamp(28px,5vw,60px);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;width:100%;flex-wrap:wrap}
+.showcase-text h2{font-size:clamp(1.8rem,4vw,3rem);max-width:640px;margin-top:.8rem}
+
+/* ---------- video ---------- */
+.video-box{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line);max-width:960px;margin:0 auto;aspect-ratio:16/9;background:#e9e9e9;box-shadow:0 40px 120px -40px rgba(63,224,208,.35)}
+.video-box video{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;display:grid;place-items:end start;padding:clamp(16px,3vw,28px);background:none;border:0;cursor:pointer;transition:opacity .4s}
+.play span{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.4rem .85rem 1.1rem;border-radius:999px;font:600 1rem/1 var(--font);color:#1a0b07;background:var(--coral);box-shadow:0 0 0 0 rgba(240,115,90,.6);animation:ring 2s infinite}
+.play svg{width:20px;height:20px;color:#1a0b07}
+@keyframes ring{70%{box-shadow:0 0 0 26px rgba(240,115,90,0)}100%{box-shadow:0 0 0 0 rgba(240,115,90,0)}}
+.video-box.playing .play{opacity:0;pointer-events:none}
+
+/* ---------- nosotros ---------- */
+.about{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.about-img{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);position:relative}
+.about-img img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.about h2{font-size:clamp(1.9rem,4vw,3rem);margin:.9rem 0 1.1rem}
+.about p{color:#b7cdd2;margin-bottom:1rem}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:1.6rem}
+.values div{padding:1rem 1.1rem;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:.93rem;color:var(--muted)}
+.values b{display:block;color:var(--text);font-family:var(--display);font-weight:600;margin-bottom:.1rem}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{border-radius:16px;background:var(--panel);border:1px solid var(--line);transition:border-color .3s}
+.faq details[open]{border-color:rgba(63,224,208,.45)}
+.faq summary{list-style:none;cursor:pointer;padding:1.25rem 1.5rem;font:600 1.05rem var(--display);display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.6rem/1 var(--font);color:var(--teal2);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 1.5rem 1.35rem;color:var(--muted)}
+
+/* ---------- contacto ---------- */
+.contact{position:relative;overflow:hidden}
+.contact-bg{position:absolute;inset:0;background:url(assets/bg-waves.webp) center/cover;opacity:.7;z-index:-1}
+.portal{position:absolute;right:-8%;top:50%;width:min(720px,80vw);aspect-ratio:1;transform:translateY(-50%);z-index:-1;pointer-events:none}
+.portal i{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;
+  background:conic-gradient(from var(--ang,0deg),transparent 0 30%,var(--teal2) 45%,transparent 55%,var(--coral) 80%,transparent 92%) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 9s linear infinite;filter:drop-shadow(0 0 18px rgba(63,224,208,.6))}
+.portal i:nth-child(2){inset:9%;animation-duration:13s;animation-direction:reverse;opacity:.7}
+.portal i:nth-child(3){inset:19%;animation-duration:7s;opacity:.5}
+.portal b{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,rgba(240,115,90,.35),rgba(63,224,208,.08) 55%,transparent 70%);animation:breathe2 4s ease-in-out infinite}
+@keyframes breathe2{50%{transform:scale(1.12);opacity:.75}}
+.contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,70px);align-items:center}
+.contact h2{font-size:clamp(2rem,4.6vw,3.4rem);margin:.9rem 0 1rem}
+.contact .info p{color:#b7cdd2;margin-bottom:1.8rem}
+.contact-links{display:grid;gap:12px}
+.contact-links a{display:flex;align-items:center;gap:.9rem;padding:1rem 1.2rem;border-radius:16px;background:rgba(5,17,26,.6);border:1px solid var(--line);transition:border-color .3s,transform .3s}
+.contact-links a:hover{border-color:var(--teal2);transform:translateX(6px)}
+.contact-links svg{width:22px;height:22px;color:var(--teal2)}
+form{padding:clamp(24px,4vw,40px);border-radius:26px;background:rgba(8,26,36,.72);border:1px solid rgba(63,224,208,.25);backdrop-filter:blur(18px);display:grid;gap:16px;box-shadow:0 30px 100px -30px rgba(0,0,0,.8)}
+form h3{font-size:1.35rem;margin-bottom:.2rem}
+.field{display:grid;gap:.45rem}
+.field label{font-size:.85rem;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;padding:.95rem 1.05rem;border-radius:12px;border:1px solid var(--line);background:rgba(5,17,26,.7);color:var(--text);font:inherit;outline:none;transition:border-color .25s,box-shadow .25s}
+.field textarea{min-height:120px;resize:vertical}
+.field select option{background:var(--bg2)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal2);box-shadow:0 0 0 4px rgba(63,224,208,.12)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .btn{justify-content:center;width:100%}
+form small{color:var(--muted);font-size:.8rem;text-align:center}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:50px 0 34px;background:#040d14}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.foot img{height:44px;width:auto}
+.foot nav{display:flex;gap:1.6rem;flex-wrap:wrap}
+.foot nav a{color:var(--muted);font-size:.93rem}
+.foot nav a:hover{color:var(--teal2)}
+.social{display:flex;gap:.7rem}
+.social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);transition:color .3s,border-color .3s}
+.social a:hover{color:var(--teal2);border-color:var(--teal2)}
+.social svg{width:19px;height:19px}
+.copy{margin-top:30px;color:#58717a;font-size:.84rem;text-align:center}
+
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.step.reveal.in{transition:border-color .5s,box-shadow .5s,transform .5s,opacity .9s;transition-delay:0s}
+.card.reveal.in{transition:transform .2s ease-out,border-color .3s,opacity .9s;transition-delay:0s}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .services{grid-template-columns:1fr 1fr}
+  .qa-grid,.about,.contact-grid{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .plan.featured{transform:none}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  body.menu-open .nav ul{display:flex;position:fixed;inset:78px 0 auto;flex-direction:column;gap:0;background:rgba(5,17,26,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:1rem 4vw 2rem}
+  body.menu-open .nav ul a{display:block;padding:1rem 0;font-size:1.1rem;color:var(--text);border-bottom:1px solid var(--line)}
+  .hero{display:block;min-height:auto;padding-bottom:70px}
+  .hero-media{inset:0 0 auto 0;height:64svh}
+  .hero-media img{object-position:72% 40%;animation:none}
+  .hero::before{background:linear-gradient(180deg,rgba(5,17,26,.35) 0,rgba(5,17,26,0) 12svh,rgba(5,17,26,0) 34svh,var(--bg) 62svh)}
+  .hero-content{padding-top:46svh}
+  .scroll-cue{display:none}
+  #cursor-glow{display:none}
+}
+@media (max-width:600px){
+  .services,.steps,.values,.row2{grid-template-columns:1fr}
+  .hero-trust{gap:1rem}
+  .showcase{min-height:380px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
-<body class="font-sans antialiased">
+<body>
 
-<!-- ============ HEADER / NAVBAR ============ -->
-<header class="cabecera sticky z-50 border-b border-linea/70 bg-fondo/85 backdrop-blur">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6" aria-label="Principal">
-    <a href="#inicio" class="flex items-center gap-2.5" aria-label="KlabSoft, ir al inicio">
-      <!-- Isotipo del logo redibujado en SVG -->
-      <svg viewBox="0 0 100 80" class="h-8 w-10" aria-hidden="true">
-        <circle cx="50" cy="15" r="12" fill="var(--coral)"/>
-        <path d="M30 30 C14 36 8 54 16 72 L30 66 C25 55 27 43 37 37 Z" fill="var(--teal)"/>
-        <path d="M70 30 C86 36 92 54 84 72 L70 66 C75 55 73 43 63 37 Z" fill="var(--teal)"/>
-        <path d="M27 78 C29 52 71 52 73 78 Z" fill="var(--teal)"/>
-      </svg>
-      <span class="font-display text-xl leading-none tracking-tight"><b class="font-extrabold">Klab</b><span class="font-normal">Soft</span></span>
-    </a>
+<div id="loader"><img src="assets/icon.png" alt=""></div>
+<div id="progress"></div>
+<div id="cursor-glow"></div>
 
-    <ul class="hidden items-center gap-7 text-sm text-suave md:flex">
-      <li><a href="#soluciones" class="enlace-nav transition hover:text-texto">Soluciones</a></li>
-      <li><a href="#servicios" class="enlace-nav transition hover:text-texto">Servicios</a></li>
-      <li><a href="#nosotros" class="enlace-nav transition hover:text-texto">Sobre nosotros</a></li>
-      <li><a href="#por-que" class="enlace-nav transition hover:text-texto">Por qué elegirnos</a></li>
-      <li><a href="#contacto" class="enlace-nav transition hover:text-texto">Contacto</a></li>
+<!-- ================= HEADER ================= -->
+<header id="top">
+  <div class="wrap nav">
+    <a href="#inicio" class="logo" aria-label="Klab Soft, inicio"><img src="assets/logo-white.png" alt="Klab Soft · KnowledgeLab Software"></a>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#planes">Planes</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
-
-    <div class="flex items-center gap-2">
-      <a href="#contacto" class="hidden rounded-full bg-teal px-4 py-2 text-sm font-semibold text-fondo transition hover:bg-cian sm:inline-block">Agendar consulta</a>
-      <button id="boton-menu" type="button" class="rounded-lg border border-linea p-2 text-texto md:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
-        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Menú móvil -->
-  <div id="menu-movil" class="border-t border-linea px-4 pb-4 md:hidden" hidden>
-    <ul class="flex flex-col gap-1 pt-2 text-base">
-      <li><a href="#soluciones" class="block rounded-lg px-3 py-2.5 hover:bg-panel">Soluciones</a></li>
-      <li><a href="#servicios" class="block rounded-lg px-3 py-2.5 hover:bg-panel">Servicios</a></li>
-      <li><a href="#nosotros" class="block rounded-lg px-3 py-2.5 hover:bg-panel">Sobre nosotros</a></li>
-      <li><a href="#por-que" class="block rounded-lg px-3 py-2.5 hover:bg-panel">Por qué elegirnos</a></li>
-      <li><a href="#contacto" class="block rounded-lg px-3 py-2.5 hover:bg-panel">Contacto</a></li>
-      <li><a href="#contacto" class="mt-2 block rounded-full bg-teal px-4 py-3 text-center font-semibold text-fondo">Solicitar cotización</a></li>
-    </ul>
+    <a href="#contacto" class="btn btn-primary magnetic">Cotizá tu proyecto</a>
+    <button class="burger" aria-label="Abrir menú"><span></span><span></span></button>
   </div>
 </header>
 
-<main>
-
-<!-- ============ HERO ============ -->
-<section id="inicio" class="relative overflow-hidden">
-  <div class="grilla pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="glow-teal pointer-events-none absolute -left-40 -top-40 h-[34rem] w-[34rem]" aria-hidden="true"></div>
-  <div class="glow-indigo pointer-events-none absolute -right-40 top-20 h-[30rem] w-[30rem]" aria-hidden="true"></div>
-
-  <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
-    <div class="min-w-0">
-      <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-linea bg-panel/70 px-3 py-1 text-sm text-suave">
-        <span class="h-2 w-2 rounded-full bg-ok" aria-hidden="true"></span>
-        Soluciones de software para empresas
-      </p>
-      <h1 class="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-        Transformamos procesos complejos en <span class="texto-degrade">software ágil, robusto y garantizado.</span>
-      </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-suave">
-        Diseñamos y desarrollamos plataformas web, sistemas de gestión y automatizaciones a medida, para que tu empresa trabaje más rápido, con menos tareas manuales y con información siempre al día.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#contacto" class="rounded-full bg-teal px-6 py-3 font-semibold text-fondo shadow-[0_0_30px_-6px_var(--teal)] transition hover:bg-cian">Agendar consulta gratuita</a>
-        <a href="#soluciones" class="rounded-full border border-linea px-6 py-3 font-semibold text-texto transition hover:border-teal">Ver soluciones</a>
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="hero-media" id="heroMedia">
+    <img src="assets/hero.webp" alt="Mascota cangrejo robótico de Klab Soft en una ciudad digital futurista" id="heroImg">
+    <div class="sphere-glow" id="sphereGlow"></div>
+  </div>
+  <canvas id="particles"></canvas>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="tag reveal"><b>NUEVO</b> Sitios web desde USD 180</div>
+      <h1 class="reveal d1">Creamos<br><span class="grad rotator" id="rotator">sitios web</span><span class="rotator"><i class="caret"></i></span><br>que hacen crecer tu negocio.</h1>
+      <p class="lead reveal d2">En Klab Soft diseñamos y desarrollamos software a medida con tecnología de punta y testing profesional en cada entrega. Vos pensás en tu negocio; nosotros, en que todo funcione.</p>
+      <div class="hero-ctas reveal d3">
+        <a href="#contacto" class="btn btn-primary magnetic">Cotizá tu proyecto
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
       </div>
-      <ul class="mt-10 grid max-w-xl gap-3 border-t border-linea pt-6 text-sm sm:grid-cols-3">
-        <li class="flex items-start gap-2"><span class="mt-0.5 text-teal" aria-hidden="true">✓</span>Soluciones a medida de cada empresa</li>
-        <li class="flex items-start gap-2"><span class="mt-0.5 text-teal" aria-hidden="true">✓</span>Entregas en iteraciones cortas</li>
-        <li class="flex items-start gap-2"><span class="mt-0.5 text-teal" aria-hidden="true">✓</span>Automatización e integración de procesos</li>
-      </ul>
+      <div class="hero-trust reveal d3">
+        <span><i></i>Testing QA incluido</span>
+        <span><i></i>Diseño 100% a medida</span>
+        <span><i></i>Respuesta en 24 h</span>
+      </div>
     </div>
+  </div>
+  <a href="#servicios" class="scroll-cue" aria-label="Bajar"></a>
+</section>
 
-    <!-- Panel de proyecto con pestañas: cada solución muestra sus indicadores y su proceso.
-         Los datos son ilustrativos y se cargan desde el objeto PANEL en el script. -->
-    <div id="panel" class="min-w-0 rounded-2xl border border-linea bg-panel/90 shadow-2xl shadow-black/40 backdrop-blur">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-linea px-5 py-4">
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span>Sitios web</span><span>Apps móviles</span><span>Software a medida</span><span>Inteligencia artificial</span><span>Tiendas online</span><span>Automatizaciones</span><span>Testing QA</span><span>Sistemas de gestión</span>
+  </div>
+</div>
+
+<!-- ================= SERVICIOS ================= -->
+<section class="sec" id="servicios">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Servicios</span>
+      <h2>Todo lo que tu negocio necesita, <span class="grad">en un solo lugar</span>.</h2>
+      <p>Desde tu primera página web hasta el sistema que organiza tu empresa. Cada solución se diseña para vos, no sale de una plantilla.</p>
+    </div>
+    <div class="services">
+      <article class="card tilt reveal">
+        <div class="svc-img"><img src="assets/svc-web.webp" alt="" loading="lazy"></div>
+        <div class="svc-body"><small>01</small><h3>Desarrollo web</h3><p>Sitios institucionales y landing pages rápidas, modernas y adaptadas al celular, listas para aparecer en Google.</p></div>
+      </article>
+      <article class="card tilt reveal d1">
+        <div class="svc-img"><img src="assets/svc-apps.webp" alt="" loading="lazy"></div>
+        <div class="svc-body"><small>02</small><h3>Apps móviles</h3><p>Aplicaciones para Android e iOS pensadas para que tus clientes te tengan siempre en el bolsillo.</p></div>
+      </article>
+      <article class="card tilt reveal d2">
+        <div class="svc-img"><img src="assets/svc-software.webp" alt="" loading="lazy"></div>
+        <div class="svc-body"><small>03</small><h3>Software a medida</h3><p>Sistemas de gestión, turnos, stock o lo que tu operación necesite, hechos exactamente a tu forma de trabajar.</p></div>
+      </article>
+      <article class="card tilt reveal">
+        <div class="svc-img"><img src="assets/svc-ia.webp" alt="" loading="lazy"></div>
+        <div class="svc-body"><small>04</small><h3>Automatización e IA</h3><p>Chatbots, procesos automáticos e integraciones con inteligencia artificial que te ahorran horas de trabajo.</p></div>
+      </article>
+      <article class="card tilt reveal d1">
+        <div class="svc-img"><img src="assets/svc-ecommerce.webp" alt="" loading="lazy"></div>
+        <div class="svc-body"><small>05</small><h3>Tiendas online</h3><p>Vendé las 24 horas con tu propia tienda: catálogo, carrito, medios de pago y gestión de pedidos.</p></div>
+      </article>
+      <article class="card tilt reveal d2">
+        <div class="svc-img"><img src="assets/svc-qa.webp" alt="" loading="lazy"></div>
+        <div class="svc-body"><small>06</small><h3>Testing y QA</h3><p>Probamos tu software como lo usaría un cliente real, para encontrar errores antes de que te cuesten ventas.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIFERENCIAL QA ================= -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="qa-band reveal">
+      <div class="qa-grid">
         <div>
-          <p class="text-xs text-suave">Panel del proyecto</p>
-          <p id="panel-titulo" class="font-display text-lg font-bold">Plataforma web</p>
+          <span class="eyebrow">Nuestro diferencial</span>
+          <h2>No entregamos nada <span class="grad">sin probarlo</span>.</h2>
+          <p>Venimos del mundo del análisis de sistemas y el testing de software. Por eso cada proyecto pasa por un proceso de control de calidad profesional antes de llegar a tus manos: menos sorpresas, más tranquilidad.</p>
         </div>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-ok/10 px-2.5 py-1 text-[11px] text-ok">
-          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-ok" aria-hidden="true"></span>Demo en vivo
-        </span>
-      </div>
-
-      <div class="flex gap-1 border-b border-linea p-2" role="tablist" aria-label="Soluciones">
-        <button type="button" role="tab" class="pestana-panel flex-1 rounded-lg px-2 py-2 text-xs font-semibold transition sm:text-sm" data-clave="web" aria-selected="true">Plataformas Web</button>
-        <button type="button" role="tab" class="pestana-panel flex-1 rounded-lg px-2 py-2 text-xs font-semibold transition sm:text-sm" data-clave="auto" aria-selected="false">Automatizaciones</button>
-        <button type="button" role="tab" class="pestana-panel flex-1 rounded-lg px-2 py-2 text-xs font-semibold transition sm:text-sm" data-clave="gestion" aria-selected="false">Sistemas de gestión</button>
-      </div>
-
-      <div role="tabpanel" aria-live="polite">
-        <!-- Indicadores -->
-        <ul id="panel-indicadores" class="grid grid-cols-2 gap-px bg-linea"></ul>
-        <!-- Proceso -->
-        <div class="px-5 py-4">
-          <p class="mb-3 text-xs uppercase tracking-[0.14em] text-suave">Proceso</p>
-          <ol id="panel-pasos" class="flex flex-wrap items-center gap-x-2 gap-y-2 text-xs"></ol>
+        <div class="checks">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><div><b>Casos de prueba reales</b><span>Probamos cada pantalla y cada flujo antes de publicar.</span></div></div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>En todos los dispositivos</b><span>Celular, tablet y computadora, en distintos navegadores.</span></div></div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><div><b>Seguro desde el día uno</b><span>Certificado HTTPS y buenas prácticas de seguridad.</span></div></div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><div><b>Acompañamiento</b><span>Seguimos con vos después del lanzamiento.</span></div></div>
         </div>
-      </div>
-
-      <div class="border-t border-linea px-5 py-4">
-        <div class="mb-2 flex justify-between text-xs text-suave"><span id="panel-barra-texto">Avance del proyecto</span><span id="panel-barra-valor">90%</span></div>
-        <div class="h-2 overflow-hidden rounded-full bg-linea"><div id="panel-barra" class="h-full rounded-full bg-gradient-to-r from-teal to-cian transition-[width] duration-700" style="width:100%"></div></div>
-        <p class="mt-3 text-[11px] text-suave/80">Datos de ejemplo con fines ilustrativos.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ RUBROS ============ -->
-<section aria-label="Rubros con los que trabajamos" class="border-y border-linea bg-panel/50">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-4 py-6 text-sm text-suave sm:px-6">
-    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-teal">Para</span>
-    <span>Pymes</span><span>Comercios</span><span>Logística y comercio exterior</span><span>Estudios profesionales</span><span>Instituciones educativas</span><span>Servicios</span>
-  </div>
-</section>
-
-<!-- ============ SOLUCIONES: problemas que resolvemos ============ -->
-<section id="soluciones" class="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
-  <div class="max-w-2xl">
-    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal">Soluciones</p>
-    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">¿Te suena alguna de estas situaciones?</h2>
-    <p class="mt-4 text-suave">Son los problemas que más vemos en las empresas. Así los resolvemos.</p>
-  </div>
-  <div class="mt-10 grid gap-5 sm:grid-cols-2">
-    <div class="rounded-2xl border border-linea bg-panel p-6">
-      <p class="text-suave">“Tenemos todo en planillas de Excel y nunca sabemos cuál es la última versión.”</p>
-      <p class="mt-4 border-t border-linea pt-4"><span class="font-semibold text-teal">Solución:</span> un sistema propio donde toda la información está en un solo lugar y al día.</p>
+<!-- ================= PROCESO ================= -->
+<section class="sec" id="proceso" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal" style="text-align:center">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2>De la idea al lanzamiento <span class="grad">en 4 pasos</span>.</h2>
+      <p>Un proceso claro, sin vueltas, en el que sabés en todo momento en qué etapa está tu proyecto.</p>
     </div>
-    <div class="rounded-2xl border border-linea bg-panel p-6">
-      <p class="text-suave">“Avisamos a cada cliente a mano, por WhatsApp o mail, y a veces nos olvidamos.”</p>
-      <p class="mt-4 border-t border-linea pt-4"><span class="font-semibold text-teal">Solución:</span> avisos automáticos cada vez que algo cambia, sin que nadie tenga que acordarse.</p>
-    </div>
-    <div class="rounded-2xl border border-linea bg-panel p-6">
-      <p class="text-suave">“Nuestros clientes nos llaman todo el día para preguntar cómo va su pedido.”</p>
-      <p class="mt-4 border-t border-linea pt-4"><span class="font-semibold text-teal">Solución:</span> un portal donde cada cliente entra y consulta su estado cuando quiere.</p>
-    </div>
-    <div class="rounded-2xl border border-linea bg-panel p-6">
-      <p class="text-suave">“Ya tenemos un sistema, pero falla seguido y nadie sabe por qué.”</p>
-      <p class="mt-4 border-t border-linea pt-4"><span class="font-semibold text-teal">Solución:</span> lo revisamos a fondo, encontramos los errores y te decimos cómo corregirlos.</p>
+    <div class="process-img reveal"><video id="procVideo" src="assets/proceso.mp4" poster="assets/proceso-poster.jpg" muted loop playsinline preload="metadata" aria-label="El cangrejo de Klab Soft recorre las etapas: charla, diseño, desarrollo y lanzamiento"></video></div>
+    <div class="steps" id="steps">
+      <div class="step reveal"><div class="n">01</div><h3>Charlamos</h3><p>Nos contás tu idea y tus objetivos. Te pasamos una propuesta con precio y plazo concretos.</p></div>
+      <div class="step reveal d1"><div class="n">02</div><h3>Diseñamos</h3><p>Armamos el diseño y la estructura. Lo ves y lo ajustamos con vos antes de programar.</p></div>
+      <div class="step reveal d2"><div class="n">03</div><h3>Desarrollamos y probamos</h3><p>Programamos tu solución y la sometemos a testing profesional en cada etapa.</p></div>
+      <div class="step reveal d3"><div class="n">04</div><h3>Lanzamos</h3><p>Publicamos tu proyecto, te enseñamos a usarlo y seguimos a tu lado.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ SERVICIOS ============ -->
-<!-- 6 capacidades en grilla 3x2 (2 columnas en tablet, 1 en celular).
-     Cada tarjeta: badge de enfoque, ícono, título, descripción y desplegable
-     "Qué incluye y tecnologías" (lo maneja .alternar-servicio en el script). -->
-<section id="servicios" class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-  <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-    <div class="max-w-2xl">
-      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal">Servicios</p>
-      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Soluciones end-to-end para potenciar tu infraestructura digital</h2>
+<!-- ================= PLANES ================= -->
+<section class="sec" id="planes" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal" style="text-align:center">
+      <span class="eyebrow">Planes</span>
+      <h2>Precios claros, <span class="grad">sin letra chica</span>.</h2>
+      <p>Empezá con tu sitio web y crecé cuando lo necesites.</p>
     </div>
-    <p class="text-suave lg:pb-1">Acompañamos a empresas en cada etapa de su transformación digital: desde la concepción de la arquitectura hasta la optimización continua y el aseguramiento de calidad.</p>
-  </div>
-
-  <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-
-    <!-- 1. Desarrollo Web & Software Cloud -->
-    <article class="servicio flex flex-col rounded-2xl border border-linea bg-panel p-6" data-abierto="false">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/15 text-teal" aria-hidden="true">
-          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
-        </div>
-        <span class="rounded-full border border-teal/40 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-teal">Ingeniería</span>
-      </div>
-      <h3 class="mt-5 font-display text-xl font-bold">Desarrollo Web &amp; Software Cloud</h3>
-      <p class="mt-2 flex-1 text-sm leading-relaxed text-suave">Sistemas web escalables, portales corporativos y plataformas en la nube, con arquitecturas modulares e integraciones frontend y backend de alto rendimiento.</p>
-      <button type="button" class="alternar-servicio mt-5 flex items-center gap-2 text-sm font-semibold text-teal" aria-expanded="false" aria-controls="detalle-web">
-        Qué incluye y tecnologías
-        <svg class="chevron h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div id="detalle-web" class="mt-4 border-t border-linea pt-4" hidden>
-        <ul class="space-y-2 text-sm text-suave">
-          <li class="flex gap-2"><span class="text-teal">→</span>Arquitectura de software y microservicios</li>
-          <li class="flex gap-2"><span class="text-teal">→</span>Portales corporativos y de clientes</li>
-          <li class="flex gap-2"><span class="text-teal">→</span>Interfaces responsive con foco en UX</li>
-          <li class="flex gap-2"><span class="text-teal">→</span>Despliegue en la nube y escalabilidad</li>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Tienda online</h3>
+        <p class="desc">Para vender tus productos por internet.</p>
+        <div class="price alt">A medida</div>
+        <ul>
+          <li>Catálogo de productos y carrito</li>
+          <li>Integración con medios de pago</li>
+          <li>Panel para gestionar pedidos</li>
+          <li>Diseño adaptado a celular</li>
+          <li>Testing completo de compra</li>
         </ul>
-        <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-suave">
-          <span class="rounded-md bg-panel2 px-2 py-1">React</span><span class="rounded-md bg-panel2 px-2 py-1">Node.js</span><span class="rounded-md bg-panel2 px-2 py-1">PHP</span><span class="rounded-md bg-panel2 px-2 py-1">MySQL</span><span class="rounded-md bg-panel2 px-2 py-1">AWS</span>
-        </div>
+        <a href="#contacto" class="btn btn-ghost" data-servicio="Tienda online">Pedir presupuesto</a>
       </div>
-    </article>
-
-    <!-- 2. Automatización & Integración de Procesos (RPA) -->
-    <article class="servicio flex flex-col rounded-2xl border border-linea bg-panel p-6" data-abierto="false">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo/15 text-indigo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5"/></svg>
-        </div>
-        <span class="rounded-full border border-indigo/40 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-indigo">Eficiencia</span>
-      </div>
-      <h3 class="mt-5 font-display text-xl font-bold">Automatización &amp; Integración de Procesos (RPA)</h3>
-      <p class="mt-2 flex-1 text-sm leading-relaxed text-suave">Conectamos tus sistemas mediante APIs, automatizamos flujos de trabajo y eliminamos tareas repetitivas con datos sincronizados en tiempo real.</p>
-      <button type="button" class="alternar-servicio mt-5 flex items-center gap-2 text-sm font-semibold text-indigo" aria-expanded="false" aria-controls="detalle-auto">
-        Qué incluye y tecnologías
-        <svg class="chevron h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div id="detalle-auto" class="mt-4 border-t border-linea pt-4" hidden>
-        <ul class="space-y-2 text-sm text-suave">
-          <li class="flex gap-2"><span class="text-indigo">→</span>Relevamiento y rediseño de procesos</li>
-          <li class="flex gap-2"><span class="text-indigo">→</span>Integración entre sistemas vía APIs</li>
-          <li class="flex gap-2"><span class="text-indigo">→</span>Flujos automáticos, avisos y reportes</li>
-          <li class="flex gap-2"><span class="text-indigo">→</span>Migración de planillas a bases de datos</li>
+      <div class="plan featured reveal d1">
+        <span class="badge">EL MÁS ELEGIDO</span>
+        <h3>Sitio web</h3>
+        <p class="desc">Tu negocio con presencia profesional en internet.</p>
+        <div class="price"><small>desde</small>USD 180</div>
+        <ul>
+          <li>Diseño personalizado y moderno</li>
+          <li>100% adaptado a celular y tablet</li>
+          <li>Botón de WhatsApp y formulario de contacto</li>
+          <li>Optimización básica para Google (SEO)</li>
+          <li>Certificado de seguridad HTTPS</li>
+          <li>Te ayudamos con dominio y hosting</li>
+          <li>Testing profesional antes de publicar</li>
         </ul>
-        <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-suave">
-          <span class="rounded-md bg-panel2 px-2 py-1">REST APIs</span><span class="rounded-md bg-panel2 px-2 py-1">Webhooks</span><span class="rounded-md bg-panel2 px-2 py-1">Cron jobs</span><span class="rounded-md bg-panel2 px-2 py-1">SMTP</span><span class="rounded-md bg-panel2 px-2 py-1">Excel / CSV</span>
-        </div>
+        <a href="#contacto" class="btn btn-primary" data-servicio="Sitio web">Quiero mi sitio</a>
       </div>
-    </article>
-
-    <!-- 3. Sistemas de gestión a medida -->
-    <article class="servicio flex flex-col rounded-2xl border border-linea bg-panel p-6" data-abierto="false">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-cian/15 text-cian" aria-hidden="true">
-          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>
-        </div>
-        <span class="rounded-full border border-cian/40 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-cian">Gestión</span>
-      </div>
-      <h3 class="mt-5 font-display text-xl font-bold">Sistemas de Gestión a Medida (ERP / CRM)</h3>
-      <p class="mt-2 flex-1 text-sm leading-relaxed text-suave">Plataformas internas que centralizan ventas, clientes, stock y operaciones en un solo lugar, con roles, reportes y tableros para tomar decisiones con datos.</p>
-      <button type="button" class="alternar-servicio mt-5 flex items-center gap-2 text-sm font-semibold text-cian" aria-expanded="false" aria-controls="detalle-gestion">
-        Qué incluye y tecnologías
-        <svg class="chevron h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div id="detalle-gestion" class="mt-4 border-t border-linea pt-4" hidden>
-        <ul class="space-y-2 text-sm text-suave">
-          <li class="flex gap-2"><span class="text-cian">→</span>Módulos de ventas, clientes, stock y facturación</li>
-          <li class="flex gap-2"><span class="text-cian">→</span>Usuarios, roles y permisos por área</li>
-          <li class="flex gap-2"><span class="text-cian">→</span>Tableros e indicadores en tiempo real</li>
-          <li class="flex gap-2"><span class="text-cian">→</span>Portal de autogestión para tus clientes</li>
+      <div class="plan reveal d2">
+        <h3>Software y apps</h3>
+        <p class="desc">Sistemas, apps y automatizaciones a medida.</p>
+        <div class="price alt">A medida</div>
+        <ul>
+          <li>Relevamiento y análisis de tu proceso</li>
+          <li>Sistemas web de gestión</li>
+          <li>Apps móviles Android e iOS</li>
+          <li>Automatizaciones e IA</li>
+          <li>Plan de pruebas QA incluido</li>
         </ul>
-        <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-suave">
-          <span class="rounded-md bg-panel2 px-2 py-1">PHP</span><span class="rounded-md bg-panel2 px-2 py-1">Node.js</span><span class="rounded-md bg-panel2 px-2 py-1">MySQL</span><span class="rounded-md bg-panel2 px-2 py-1">Reportes PDF / Excel</span>
-        </div>
-      </div>
-    </article>
-
-    <!-- 4. Diseño UX/UI -->
-    <article class="servicio flex flex-col rounded-2xl border border-linea bg-panel p-6" data-abierto="false">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-coral/15 text-coral" aria-hidden="true">
-          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.9-.6-1.3-.6-2.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
-        </div>
-        <span class="rounded-full border border-coral/40 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-coral">Experiencia</span>
-      </div>
-      <h3 class="mt-5 font-display text-xl font-bold">Diseño UX/UI &amp; Experiencia Digital</h3>
-      <p class="mt-2 flex-1 text-sm leading-relaxed text-suave">Interfaces claras y atractivas, pensadas para que tus clientes y tu equipo usen el sistema sin capacitación extensa y desde cualquier dispositivo.</p>
-      <button type="button" class="alternar-servicio mt-5 flex items-center gap-2 text-sm font-semibold text-coral" aria-expanded="false" aria-controls="detalle-ux">
-        Qué incluye y tecnologías
-        <svg class="chevron h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div id="detalle-ux" class="mt-4 border-t border-linea pt-4" hidden>
-        <ul class="space-y-2 text-sm text-suave">
-          <li class="flex gap-2"><span class="text-coral">→</span>Investigación de usuarios y flujos de navegación</li>
-          <li class="flex gap-2"><span class="text-coral">→</span>Prototipos navegables antes de desarrollar</li>
-          <li class="flex gap-2"><span class="text-coral">→</span>Identidad visual aplicada a la plataforma</li>
-          <li class="flex gap-2"><span class="text-coral">→</span>Diseño responsive y accesible</li>
-        </ul>
-        <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-suave">
-          <span class="rounded-md bg-panel2 px-2 py-1">Figma</span><span class="rounded-md bg-panel2 px-2 py-1">Prototipos</span><span class="rounded-md bg-panel2 px-2 py-1">Tailwind CSS</span><span class="rounded-md bg-panel2 px-2 py-1">Design systems</span>
-        </div>
-      </div>
-    </article>
-
-    <!-- 5. Calidad de software (QA & Testing) -->
-    <article class="servicio flex flex-col rounded-2xl border border-linea bg-panel p-6" data-abierto="false">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-ok/15 text-ok" aria-hidden="true">
-          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-        </div>
-        <span class="rounded-full border border-ok/40 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-ok">Calidad</span>
-      </div>
-      <h3 class="mt-5 font-display text-xl font-bold">Calidad de Software (QA &amp; Testing)</h3>
-      <p class="mt-2 flex-1 text-sm leading-relaxed text-suave">Pruebas manuales y automatizadas integradas a cada proyecto, para que lo que construimos llegue estable a tus usuarios.</p>
-      <button type="button" class="alternar-servicio mt-5 flex items-center gap-2 text-sm font-semibold text-ok" aria-expanded="false" aria-controls="detalle-qa">
-        Qué incluye y tecnologías
-        <svg class="chevron h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div id="detalle-qa" class="mt-4 border-t border-linea pt-4" hidden>
-        <ul class="space-y-2 text-sm text-suave">
-          <li class="flex gap-2"><span class="text-ok">→</span>Pruebas funcionales y de regresión</li>
-          <li class="flex gap-2"><span class="text-ok">→</span>Pruebas automatizadas de pantallas y APIs</li>
-          <li class="flex gap-2"><span class="text-ok">→</span>Validación de datos y rendimiento</li>
-          <li class="flex gap-2"><span class="text-ok">→</span>También para sistemas que ya tenés</li>
-        </ul>
-        <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-suave">
-          <span class="rounded-md bg-panel2 px-2 py-1">Selenium</span><span class="rounded-md bg-panel2 px-2 py-1">Postman</span><span class="rounded-md bg-panel2 px-2 py-1">SQL</span><span class="rounded-md bg-panel2 px-2 py-1">Jira</span>
-        </div>
-      </div>
-    </article>
-
-<!-- 6. Consultoría & Soporte Continuo -->
-    <article class="servicio flex flex-col rounded-2xl border border-linea bg-panel p-6" data-abierto="false">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/15 text-teal" aria-hidden="true">
-          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
-        </div>
-        <span class="rounded-full border border-teal/40 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-teal">Escalabilidad</span>
-      </div>
-      <h3 class="mt-5 font-display text-xl font-bold">Consultoría &amp; Soporte Continuo</h3>
-      <p class="mt-2 flex-1 text-sm leading-relaxed text-suave">Mantenimiento evolutivo, arquitectura de software a medida y acompañamiento técnico especializado para que tu equipo y tu plataforma crezcan juntos.</p>
-      <button type="button" class="alternar-servicio mt-5 flex items-center gap-2 text-sm font-semibold text-teal" aria-expanded="false" aria-controls="detalle-soporte">
-        Qué incluye y tecnologías
-        <svg class="chevron h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div id="detalle-soporte" class="mt-4 border-t border-linea pt-4" hidden>
-        <ul class="space-y-2 text-sm text-suave">
-          <li class="flex gap-2"><span class="text-teal">→</span>Diagnóstico técnico y hoja de ruta</li>
-          <li class="flex gap-2"><span class="text-teal">→</span>Mantenimiento correctivo y evolutivo</li>
-          <li class="flex gap-2"><span class="text-teal">→</span>Capacitación y documentación para tu equipo</li>
-          <li class="flex gap-2"><span class="text-teal">→</span>Monitoreo y mejora continua</li>
-        </ul>
-        <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-suave">
-          <span class="rounded-md bg-panel2 px-2 py-1">Git</span><span class="rounded-md bg-panel2 px-2 py-1">Scrum</span><span class="rounded-md bg-panel2 px-2 py-1">Documentación</span><span class="rounded-md bg-panel2 px-2 py-1">SLA de soporte</span>
-        </div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- ============ SOBRE NOSOTROS + PROCESO ============ -->
-<section id="nosotros" class="border-y border-linea bg-panel/40">
-  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
-    <div class="min-w-0">
-      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal">Sobre nosotros</p>
-      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Una empresa de soluciones de software cerca tuyo</h2>
-      <p class="mt-5 leading-relaxed text-suave">KlabSoft (KnowledgeLab Software) es un equipo que crea soluciones de software para empresas. Escuchamos qué necesitás, te lo explicamos sin vueltas y construimos una herramienta que tu equipo pueda usar desde el primer día.</p>
-      <p class="mt-4 leading-relaxed text-suave">Trabajamos con pymes y equipos que hoy resuelven todo con planillas, correo y WhatsApp, y necesitan un sistema que les ordene el trabajo.</p>
-    </div>
-
-    <!-- El proceso es una secuencia real, por eso va numerado -->
-    <ol class="relative min-w-0 space-y-6 border-l border-linea pl-8">
-      <li class="relative">
-        <span class="absolute -left-[2.6rem] flex h-7 w-7 items-center justify-center rounded-full border border-teal bg-fondo font-mono text-xs text-teal">1</span>
-        <h3 class="font-display text-lg font-bold">Te escuchamos</h3>
-        <p class="mt-1 text-sm text-suave">Nos contás cómo trabajan hoy y qué querés mejorar. La primera reunión no tiene costo.</p>
-      </li>
-      <li class="relative">
-        <span class="absolute -left-[2.6rem] flex h-7 w-7 items-center justify-center rounded-full border border-teal bg-fondo font-mono text-xs text-teal">2</span>
-        <h3 class="font-display text-lg font-bold">Te mostramos la propuesta</h3>
-        <p class="mt-1 text-sm text-suave">Ves cómo van a ser las pantallas, cuánto cuesta y cuánto tarda, antes de empezar.</p>
-      </li>
-      <li class="relative">
-        <span class="absolute -left-[2.6rem] flex h-7 w-7 items-center justify-center rounded-full border border-teal bg-fondo font-mono text-xs text-teal">3</span>
-        <h3 class="font-display text-lg font-bold">Lo construimos por etapas</h3>
-        <p class="mt-1 text-sm text-suave">Cada dos semanas te mostramos un avance que podés probar y opinar.</p>
-      </li>
-      <li class="relative">
-        <span class="absolute -left-[2.6rem] flex h-7 w-7 items-center justify-center rounded-full border border-teal bg-fondo font-mono text-xs text-teal">4</span>
-        <h3 class="font-display text-lg font-bold">Lo revisamos a fondo</h3>
-        <p class="mt-1 text-sm text-suave">Probamos cada parte del sistema para que llegue a tus manos sin errores.</p>
-      </li>
-      <li class="relative">
-        <span class="absolute -left-[2.6rem] flex h-7 w-7 items-center justify-center rounded-full border border-coral bg-fondo font-mono text-xs text-coral">5</span>
-        <h3 class="font-display text-lg font-bold">Lo empezás a usar</h3>
-        <p class="mt-1 text-sm text-suave">Lo dejamos funcionando, capacitamos a tu equipo y seguimos acompañándote.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ POR QUÉ KLABSOFT ============ -->
-<!-- Izquierda: tres beneficios para el cliente. Derecha: panel de compromisos de servicio
-     (son objetivos y criterios de entrega, no métricas históricas). -->
-<section id="por-que" class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-  <div class="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-    <div class="min-w-0">
-      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal">Por qué KlabSoft</p>
-      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">La calidad no es un detalle, es la base de cada desarrollo</h2>
-
-      <ul class="mt-10 space-y-7">
-        <li class="flex gap-4">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal/15 text-teal" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          </span>
-          <div>
-            <h3 class="font-display text-lg font-bold">Garantía sin sorpresas</h3>
-            <p class="mt-1 text-sm leading-relaxed text-suave">Cada entregable pasa por un riguroso control de calidad antes de llegar a tus usuarios.</p>
-          </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo/15 text-indigo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 12 3l8 4-8 4-8-4Z"/><path d="m4 12 8 4 8-4M4 17l8 4 8-4"/></svg>
-          </span>
-          <div>
-            <h3 class="font-display text-lg font-bold">Código robusto y escalable</h3>
-            <p class="mt-1 text-sm leading-relaxed text-suave">Estructura limpia y documentada, lista para crecer al ritmo de tu negocio.</p>
-          </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-coral/15 text-coral" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h11M11 6l6 6-6 6"/><path d="M20 5v14"/></svg>
-          </span>
-          <div>
-            <h3 class="font-display text-lg font-bold">Procesos ágiles</h3>
-            <p class="mt-1 text-sm leading-relaxed text-suave">Avances constantes, entregas funcionales en iteraciones cortas y comunicación clara.</p>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Dashboard de valor: compromisos de servicio -->
-    <div class="relative min-w-0">
-      <div class="glow-indigo pointer-events-none absolute -right-20 -top-16 h-72 w-72" aria-hidden="true"></div>
-      <div class="relative rounded-2xl border border-linea bg-panel/95 shadow-2xl shadow-black/40">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-linea px-6 py-4">
-          <div>
-            <p class="text-xs text-suave">Dashboard de valor</p>
-            <p class="font-display text-lg font-bold">Nuestros compromisos en cada proyecto</p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-ok/10 px-2.5 py-1 text-[11px] text-ok"><span class="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true"></span>Activo</span>
-        </div>
-
-        <div class="grid gap-px bg-linea sm:grid-cols-2">
-          <!-- Rendimiento -->
-          <div class="bg-panel p-6">
-            <div class="flex items-center gap-2 text-cian">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>
-              <span class="text-xs font-semibold uppercase tracking-wider">Rendimiento</span>
-            </div>
-            <p class="mt-3 font-display text-4xl font-extrabold tabular-nums">99.8<span class="text-2xl text-suave">%</span></p>
-            <p class="mt-1 font-semibold">Disponibilidad objetivo</p>
-            <p class="mt-1 text-sm text-suave">Software optimizado para cargar rápido y estar siempre en línea.</p>
-            <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-linea"><div class="h-full rounded-full bg-cian" style="width:99.8%"></div></div>
-          </div>
-
-          <!-- Calidad -->
-          <div class="bg-panel p-6">
-            <div class="flex items-center gap-2 text-ok">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-              <span class="text-xs font-semibold uppercase tracking-wider">Calidad</span>
-            </div>
-            <p class="mt-3 font-display text-4xl font-extrabold tabular-nums">0</p>
-            <p class="mt-1 font-semibold">Errores críticos al entregar</p>
-            <p class="mt-1 text-sm text-suave">Ninguna versión sale con errores críticos conocidos: se prueba antes de cada entrega.</p>
-          </div>
-
-          <!-- Automatización -->
-          <div class="bg-panel p-6">
-            <div class="flex items-center gap-2 text-indigo">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5"/></svg>
-              <span class="text-xs font-semibold uppercase tracking-wider">Automatización</span>
-            </div>
-            <p class="mt-3 font-display text-2xl font-extrabold">Continua</p>
-            <p class="mt-1 font-semibold">Integración y flujos conectados</p>
-            <p class="mt-1 text-sm text-suave">Tus sistemas intercambian datos solos, sin intervención manual.</p>
-          </div>
-
-          <!-- Visibilidad -->
-          <div class="bg-panel p-6">
-            <div class="flex items-center gap-2 text-coral">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
-              <span class="text-xs font-semibold uppercase tracking-wider">Visibilidad</span>
-            </div>
-            <p class="mt-3 font-display text-2xl font-extrabold">Total</p>
-            <p class="mt-1 font-semibold">Reporte en cada sprint</p>
-            <p class="mt-1 text-sm text-suave">Sabés en todo momento qué se hizo, qué sigue y cómo va la calidad.</p>
-          </div>
-        </div>
-
-        <p class="border-t border-linea px-6 py-3 text-xs text-suave">Objetivos y criterios de entrega que acordamos en cada proyecto.</p>
+        <a href="#contacto" class="btn btn-ghost" data-servicio="Software a medida">Pedir presupuesto</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ PREGUNTAS FRECUENTES ============ -->
-<section aria-labelledby="titulo-faq" class="border-y border-linea bg-panel/40">
-  <div class="mx-auto max-w-3xl px-4 py-24 sm:px-6">
-    <h2 id="titulo-faq" class="font-display text-3xl font-bold tracking-tight sm:text-4xl">Preguntas frecuentes</h2>
-    <div class="mt-8 divide-y divide-linea border-y border-linea">
-      <details class="group py-5">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">¿Cuánto tarda un proyecto?<span class="signo text-2xl leading-none text-teal" aria-hidden="true">+</span></summary>
-        <p class="mt-3 text-suave">Depende de lo que necesites. Una página web institucional lleva entre 2 y 4 semanas; un sistema de gestión se arma por etapas y cada dos semanas ves un avance. Después de la primera reunión te pasamos un cronograma.</p>
-      </details>
-      <details class="group py-5">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">¿Pueden revisar un sistema que ya tenemos?<span class="signo text-2xl leading-none text-teal" aria-hidden="true">+</span></summary>
-        <p class="mt-3 text-suave">Sí. Aunque no lo hayamos hecho nosotros, lo revisamos a fondo y te entregamos un informe claro con cada error encontrado y cómo solucionarlo.</p>
-      </details>
-      <details class="group py-5">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">¿Qué necesito para empezar?<span class="signo text-2xl leading-none text-teal" aria-hidden="true">+</span></summary>
-        <p class="mt-3 text-suave">Solo contarnos qué querés resolver. Si tenés planillas, documentos o un sistema actual, nos sirven para el relevamiento.</p>
-      </details>
-      <details class="group py-5">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">¿El sistema queda a nombre de mi empresa?<span class="signo text-2xl leading-none text-teal" aria-hidden="true">+</span></summary>
-        <p class="mt-3 text-suave">Sí. Al terminar te entregamos todo: el sistema, los manuales y los accesos.</p>
-      </details>
+<!-- ================= PORTFOLIO ================= -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="showcase reveal">
+      <img src="assets/portfolio.webp" alt="Pantallas holográficas mostrando sitios web" loading="lazy">
+      <div class="showcase-text">
+        <div><span class="eyebrow">Proyectos</span><h2>Tu proyecto puede ser el próximo <span class="grad">en esta pantalla</span>.</h2></div>
+        <a href="#contacto" class="btn btn-primary magnetic">Empecemos</a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ CONTACTO ============ -->
-<section id="contacto" class="relative overflow-hidden">
-  <div class="glow-teal pointer-events-none absolute -bottom-40 -left-40 h-[30rem] w-[30rem]" aria-hidden="true"></div>
-  <div class="relative mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
-    <div class="min-w-0">
-      <p class="font-mono text-xs uppercase tracking-[0.18em] text-teal">Contacto</p>
-      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Contanos tu proyecto</h2>
-      <p class="mt-4 leading-relaxed text-suave">La primera consulta no tiene costo. Te respondemos en menos de 48 horas hábiles con los próximos pasos.</p>
-      <div class="mt-8 rounded-2xl border border-linea bg-panel p-5">
-        <p class="text-sm text-suave">También podés escribirnos directo por WhatsApp</p>
-        <div class="mt-2 flex flex-wrap items-center gap-3">
-          <span id="telefono" class="select-all font-mono text-base">+54 9 11 6564-1856</span>
-          <button id="copiar-telefono" type="button" class="rounded-md border border-linea px-2.5 py-1 text-xs text-suave transition hover:border-teal hover:text-texto">Copiar</button>
-        </div>
-        <a href="https://wa.me/5491165641856?text=Hola%20KlabSoft%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2 text-sm font-semibold text-[#0a1216] transition hover:brightness-110">
-          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-          Escribinos por WhatsApp
-        </a>
-        <div class="mt-5 border-t border-linea pt-4">
-          <p class="text-sm text-suave">O por correo</p>
-          <div class="mt-1 flex flex-wrap items-center gap-3">
-            <a id="correo" href="mailto:comercial@klabsoftware.com" class="select-all font-mono text-base hover:text-teal">comercial@klabsoftware.com</a>
-            <button id="copiar-correo" type="button" class="rounded-md border border-linea px-2.5 py-1 text-xs text-suave transition hover:border-teal hover:text-texto">Copiar</button>
-          </div>
-        </div>
+<!-- ================= VIDEO ================= -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal" style="text-align:center">
+      <span class="eyebrow">Conocé Klab Soft</span>
+      <h2>Te presentamos a <span class="grad">nuestra mascota</span>.</h2>
+    </div>
+    <div class="video-box reveal" id="videoBox">
+      <video id="introVideo" src="assets/klab-intro.mp4" poster="assets/klab-intro-poster.jpg" preload="none" playsinline></video>
+      <button class="play" id="playBtn" aria-label="Reproducir video"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Ver video</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOSOTROS ================= -->
+<section class="sec" id="nosotros" style="padding-top:0">
+  <div class="wrap about">
+    <div class="about-img reveal"><img src="assets/nosotros.webp" alt="La mascota de Klab Soft en un centro de comando futurista" loading="lazy"></div>
+    <div class="reveal d1">
+      <span class="eyebrow">Nosotros</span>
+      <h2>KnowledgeLab <span class="grad">Software</span>.</h2>
+      <p>Klab Soft nace de la experiencia en análisis de sistemas, desarrollo y testing de software en proyectos reales. Sabemos lo que cuesta un error en producción, y por eso trabajamos distinto.</p>
+      <p>Combinamos conocimiento técnico con un trato cercano: hablamos claro, cumplimos plazos y construimos herramientas que de verdad se usan.</p>
+      <div class="values">
+        <div><b>Calidad</b>Todo se prueba antes de entregarse.</div>
+        <div><b>Cercanía</b>Hablás directo con quien desarrolla.</div>
+        <div><b>Tecnología</b>Herramientas modernas y escalables.</div>
+        <div><b>Compromiso</b>Precio y plazo claros desde el inicio.</div>
       </div>
     </div>
+  </div>
+</section>
 
-    <form id="formulario" class="min-w-0 rounded-2xl border border-linea bg-panel p-6 sm:p-8" novalidate>
-      <div class="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label for="nombre" class="mb-1.5 block text-sm font-medium">Nombre y apellido</label>
-          <input id="nombre" name="nombre" type="text" autocomplete="name" required class="campo w-full rounded-lg px-3.5 py-2.5">
-          <p class="error mt-1 text-xs text-coral" hidden>Ingresá tu nombre.</p>
-        </div>
-        <div>
-          <label for="email" class="mb-1.5 block text-sm font-medium">Correo electrónico</label>
-          <input id="email" name="email" type="email" autocomplete="email" required class="campo w-full rounded-lg px-3.5 py-2.5">
-          <p class="error mt-1 text-xs text-coral" hidden>Ingresá un correo válido, por ejemplo nombre@empresa.com.</p>
-        </div>
-        <div>
-          <label for="empresa" class="mb-1.5 block text-sm font-medium">Empresa <span class="text-suave">(opcional)</span></label>
-          <input id="empresa" name="empresa" type="text" autocomplete="organization" class="campo w-full rounded-lg px-3.5 py-2.5">
-        </div>
-        <div>
-          <label for="servicio" class="mb-1.5 block text-sm font-medium">Servicio</label>
-          <select id="servicio" name="servicio" required class="campo w-full rounded-lg px-3.5 py-2.5">
-            <option value="">Elegí una opción</option>
-            <option>Desarrollo web y software cloud</option>
-            <option>Automatización e integración de procesos</option>
-            <option>Sistemas de gestión a medida</option>
-            <option>Diseño UX/UI</option>
-            <option>Calidad de software (QA)</option>
-            <option>Consultoría y soporte continuo</option>
-            <option>Todavía no lo sé</option>
-          </select>
-          <p class="error mt-1 text-xs text-coral" hidden>Elegí un servicio.</p>
-        </div>
-        <fieldset class="sm:col-span-2">
-          <legend class="mb-2 text-sm font-medium">¿Cuándo querés empezar?</legend>
-          <div class="flex flex-wrap gap-2">
-            <label class="cursor-pointer"><input type="radio" name="plazo" value="Lo antes posible" class="peer sr-only" checked><span class="block rounded-full border border-linea px-4 py-2 text-sm text-suave transition peer-checked:border-teal peer-checked:bg-teal/15 peer-checked:text-texto">Lo antes posible</span></label>
-            <label class="cursor-pointer"><input type="radio" name="plazo" value="En 1 a 3 meses" class="peer sr-only"><span class="block rounded-full border border-linea px-4 py-2 text-sm text-suave transition peer-checked:border-teal peer-checked:bg-teal/15 peer-checked:text-texto">En 1 a 3 meses</span></label>
-            <label class="cursor-pointer"><input type="radio" name="plazo" value="Solo estoy averiguando" class="peer sr-only"><span class="block rounded-full border border-linea px-4 py-2 text-sm text-suave transition peer-checked:border-teal peer-checked:bg-teal/15 peer-checked:text-texto">Solo estoy averiguando</span></label>
-          </div>
-        </fieldset>
-        <div class="sm:col-span-2">
-          <label for="mensaje" class="mb-1.5 block text-sm font-medium">Contanos qué necesitás</label>
-          <textarea id="mensaje" name="mensaje" rows="5" required minlength="20" class="campo w-full resize-y rounded-lg px-3.5 py-2.5" placeholder="Ej.: hoy llevamos los pedidos en Excel y queremos un sistema con avisos automáticos a los clientes."></textarea>
-          <p class="error mt-1 text-xs text-coral" hidden>Escribí al menos 20 caracteres para que podamos entender tu proyecto.</p>
-        </div>
+<!-- ================= FAQ ================= -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal" style="text-align:center">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Lo que <span class="grad">siempre nos preguntan</span>.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>¿Cuánto tarda en estar listo mi sitio?</summary><p>Depende del alcance del proyecto. Antes de empezar te damos un plazo concreto por escrito, junto con el presupuesto.</p></details>
+      <details class="reveal"><summary>¿Necesito tener dominio y hosting?</summary><p>No hace falta que tengas nada. Te asesoramos para elegir el dominio y el hosting que mejor se adapten a tu proyecto y te ayudamos a configurarlos.</p></details>
+      <details class="reveal"><summary>¿Voy a poder modificar el contenido después?</summary><p>Sí. Según el proyecto, te dejamos la forma de actualizar textos e imágenes, o podés pedirnos los cambios a nosotros.</p></details>
+      <details class="reveal"><summary>¿Qué incluye el testing profesional?</summary><p>Probamos tu sitio o sistema en distintos dispositivos y navegadores, revisamos formularios, enlaces y flujos completos, y corregimos lo que encontremos antes de publicar.</p></details>
+      <details class="reveal"><summary>¿Trabajan con clientes de todo el país?</summary><p>Sí. Trabajamos de forma 100% online, así que no importa dónde estés.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="sec contact" id="contacto">
+  <div class="contact-bg"></div>
+  <div class="portal" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  <div class="wrap contact-grid">
+    <div class="info reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2>¿Tenés una idea? <span class="grad">Hagámosla realidad</span>.</h2>
+      <p>Contanos qué necesitás y te respondemos en menos de 24 horas con una propuesta, sin compromiso.</p>
+      <div class="contact-links">
+        <a href="https://www.instagram.com/klabsoftware/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@klabsoftware</span></a>
+        <a href="#" id="mailLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span id="mailText">Email</span></a>
       </div>
-      <button type="submit" class="mt-6 w-full rounded-full bg-teal px-6 py-3 font-semibold text-fondo transition hover:bg-cian sm:w-auto">Enviar consulta por WhatsApp</button>
-      <p class="mt-3 text-xs text-suave">Se abre WhatsApp con tu consulta ya escrita; solo tenés que tocar Enviar.</p>
-      <p id="estado-formulario" class="mt-4 text-sm" role="status" hidden></p>
+    </div>
+    <form id="contactForm" class="reveal d1" novalidate>
+      <h3>Pedí tu presupuesto</h3>
+      <div class="row2">
+        <div class="field"><label for="f-name">Nombre</label><input id="f-name" required autocomplete="name" placeholder="Tu nombre"></div>
+        <div class="field"><label for="f-biz">Empresa o emprendimiento</label><input id="f-biz" placeholder="Opcional"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-mail">Email</label><input id="f-mail" type="email" required autocomplete="email" placeholder="tu@email.com"></div>
+        <div class="field"><label for="f-tel">Teléfono / WhatsApp</label><input id="f-tel" type="tel" autocomplete="tel" placeholder="Opcional"></div>
+      </div>
+      <input type="text" id="f-honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div class="field"><label for="f-svc">¿Qué necesitás?</label>
+        <select id="f-svc">
+          <option>Sitio web</option><option>Tienda online</option><option>App móvil</option><option>Software a medida</option><option>Automatización e IA</option><option>Testing y QA</option><option>Todavía no sé, quiero asesoramiento</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-msg">Contanos tu idea</label><textarea id="f-msg" required placeholder="¿De qué se trata tu proyecto?"></textarea></div>
+      <button class="btn btn-primary" type="submit">Enviar consulta
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <small id="f-status">Te respondemos a la brevedad en tu email.</small>
     </form>
   </div>
 </section>
 
-</main>
-
-<!-- ============ FOOTER ============ -->
-<footer class="border-t border-linea bg-panel/60">
-  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
-    <div>
-      <span class="font-display text-xl"><b class="font-extrabold">Klab</b>Soft</span>
-      <p class="mt-1 text-sm text-suave">KnowledgeLab Software</p>
-      <p class="mt-4 max-w-xs text-sm text-suave">Soluciones de software para empresas: plataformas web, sistemas de gestión, automatización y diseño digital.</p>
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#inicio"><img src="assets/logo-white.png" alt="Klab Soft · KnowledgeLab Software" loading="lazy"></a>
+      <nav><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#planes">Planes</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+      <div class="social"><a href="mailto:comercial@klabsoftware.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="https://www.instagram.com/klabsoftware/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></div>
     </div>
-    <nav aria-label="Enlaces rápidos">
-      <h2 class="font-mono text-xs uppercase tracking-[0.18em] text-teal">Enlaces</h2>
-      <ul class="mt-4 space-y-2 text-sm text-suave">
-        <li><a href="#soluciones" class="hover:text-texto">Soluciones</a></li>
-        <li><a href="#servicios" class="hover:text-texto">Servicios</a></li>
-        <li><a href="#nosotros" class="hover:text-texto">Sobre nosotros</a></li>
-        <li><a href="#por-que" class="hover:text-texto">Por qué elegirnos</a></li>
-        <li><a href="#contacto" class="hover:text-texto">Contacto</a></li>
-      </ul>
-    </nav>
-    <div>
-      <h2 class="font-mono text-xs uppercase tracking-[0.18em] text-teal">Redes</h2>
-      <ul class="mt-4 space-y-2 text-sm text-suave">
-        <!-- Reemplazar por los perfiles reales de KlabSoft -->
-        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="hover:text-texto">LinkedIn</a></li>
-        <li><a href="https://github.com/" target="_blank" rel="noopener" class="hover:text-texto">GitHub</a></li>
-        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" class="hover:text-texto">Instagram</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="border-t border-linea">
-    <p class="mx-auto max-w-6xl px-4 py-5 text-xs text-suave sm:px-6">© <span id="anio">2026</span> KlabSoft · KnowledgeLab Software. Todos los derechos reservados.</p>
+    <p class="copy">© <span id="year"></span> Klab Soft · KnowledgeLab Software. Todos los derechos reservados.</p>
   </div>
 </footer>
 
-<!-- Botón flotante de WhatsApp -->
-<a href="https://wa.me/5491165641856?text=Hola%20KlabSoft%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"
-   class="fixed right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-[#0a1216] shadow-lg shadow-black/40 transition hover:scale-105 sm:right-6"
-   style="bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px))" aria-label="Escribinos por WhatsApp">
-  <svg viewBox="0 0 24 24" class="h-7 w-7" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-</a>
 
 <script>
-/* =========================================================
-   KlabSoft · interactividad de la landing
-   ========================================================= */
-
-/* --- Menú móvil --- */
-const botonMenu = document.getElementById('boton-menu');
-const menuMovil = document.getElementById('menu-movil');
-botonMenu.addEventListener('click', () => {
-  const abierto = menuMovil.hidden;
-  menuMovil.hidden = !abierto;
-  botonMenu.setAttribute('aria-expanded', String(abierto));
-});
-menuMovil.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
-  menuMovil.hidden = true;
-  botonMenu.setAttribute('aria-expanded', 'false');
-}));
-
-/* --- Link activo del navbar según la sección visible --- */
-const enlaces = [...document.querySelectorAll('.enlace-nav')];
-const observador = new IntersectionObserver((entradas) => {
-  entradas.forEach((e) => {
-    if (!e.isIntersecting) return;
-    enlaces.forEach((a) => a.classList.toggle('text-texto', a.getAttribute('href') === '#' + e.target.id));
-  });
-}, { rootMargin: '-45% 0px -50% 0px' });
-['soluciones', 'servicios', 'nosotros', 'por-que', 'contacto'].forEach((id) => observador.observe(document.getElementById(id)));
-
-/* --- Panel del hero: pestañas Plataformas Web / Automatizaciones / Sistemas de gestión ---
-   Cada pestaña define sus indicadores (4), su proceso (el paso actual es "actual")
-   y la barra inferior. Rota sola cada 6 s hasta que el usuario elige una pestaña. */
-const PANEL = {
-  web: {
-    titulo: 'Plataforma web',
-    indicadores: [
-      ['Módulos entregados', '9 de 10', 'ok'],
-      ['Integraciones', 'Pagos · correo · CRM', 'ok'],
-      ['Diseño responsive', 'Compu · tablet · celular', 'ok'],
-      ['Publicación', 'En curso', 'activo'],
-    ],
-    pasos: ['Relevamiento', 'Diseño', 'Desarrollo', 'Pruebas', 'Publicación'], actual: 4,
-    barra: ['Avance del proyecto', 90],
-  },
-  auto: {
-    titulo: 'Automatización de procesos',
-    indicadores: [
-      ['Flujos automatizados', '12 activos', 'ok'],
-      ['Integraciones', 'Excel · correo · CRM', 'ok'],
-      ['Avisos automáticos', 'Enviándose', 'activo'],
-      ['Horas ahorradas', '18 h por semana', 'ok'],
-    ],
-    pasos: ['Análisis', 'Diseño del flujo', 'Integración', 'Pruebas', 'Activación'], actual: 4,
-    barra: ['Tareas manuales reemplazadas', 85],
-  },
-  gestion: {
-    titulo: 'Sistema de gestión a medida',
-    indicadores: [
-      ['Módulos', 'Ventas · clientes · stock', 'ok'],
-      ['Usuarios con permisos', '35 activos', 'ok'],
-      ['Reportes automáticos', 'Diarios', 'activo'],
-      ['Acceso', 'Web y celular', 'ok'],
-    ],
-    pasos: ['Relevamiento', 'Diseño', 'Desarrollo', 'Capacitación', 'Puesta en marcha'], actual: 3,
-    barra: ['Avance del proyecto', 75],
-  },
+/* CONFIGURACIÓN: todos los contactos van a este email */
+const CONFIG = {
+  email: 'comercial@klabsoftware.com',
+  instagram: 'https://www.instagram.com/klabsoftware/'
 };
 
-const pestanasPanel = [...document.querySelectorAll('.pestana-panel')];
-let clavePanel = 'web';
-let rotacion = null;
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
 
-function mostrarPanel(clave) {
-  clavePanel = clave;
-  const d = PANEL[clave];
-  document.getElementById('panel-titulo').textContent = d.titulo;
-
-  pestanasPanel.forEach((b) => {
-    const activa = b.dataset.clave === clave;
-    b.setAttribute('aria-selected', String(activa));
-    b.classList.toggle('bg-teal/15', activa);
-    b.classList.toggle('text-texto', activa);
-    b.classList.toggle('text-suave', !activa);
-  });
-
-  document.getElementById('panel-indicadores').innerHTML = d.indicadores.map(([nombre, valor, estado]) => `
-    <li class="bg-panel px-5 py-4">
-      <p class="text-xs text-suave">${nombre}</p>
-      <p class="mt-1 flex items-center gap-2 font-semibold">
-        <span class="${estado === 'ok' ? 'bg-ok' : 'animate-pulse bg-cian'} h-2 w-2 shrink-0 rounded-full" aria-hidden="true"></span>${valor}
-      </p>
-    </li>`).join('');
-
-  document.getElementById('panel-pasos').innerHTML = d.pasos.map((paso, i) => {
-    const estilo = i < d.actual ? 'border-ok/40 text-ok' : i === d.actual ? 'border-teal bg-teal/15 text-texto' : 'border-linea text-suave';
-    const flecha = i < d.pasos.length - 1 ? '<span class="text-suave/60" aria-hidden="true">›</span>' : '';
-    return `<li class="flex items-center gap-2"><span class="rounded-full border px-2.5 py-1 ${estilo}">${i < d.actual ? '✓ ' : ''}${paso}</span>${flecha}</li>`;
-  }).join('');
-
-  const barra = document.getElementById('panel-barra');
-  document.getElementById('panel-barra-texto').textContent = d.barra[0];
-  document.getElementById('panel-barra-valor').textContent = d.barra[1] + '%';
-  barra.style.width = '0%';
-  requestAnimationFrame(() => requestAnimationFrame(() => { barra.style.width = d.barra[1] + '%'; }));
-}
-
-pestanasPanel.forEach((b) => b.addEventListener('click', () => {
-  clearInterval(rotacion);            // si el usuario elige, se deja de rotar
-  mostrarPanel(b.dataset.clave);
+/* contacto */
+const mail = (s, b) => `mailto:${CONFIG.email}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
+$('#mailText').textContent = CONFIG.email;
+$('#mailLink').href = mail('Consulta desde la web', '');
+$$('[data-servicio]').forEach(a => a.addEventListener('click', () => {
+  const v = a.dataset.servicio, sel = $('#f-svc');
+  [...sel.options].forEach(o => { if (o.text === v) sel.value = v; });
 }));
-
-mostrarPanel('web');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const orden = Object.keys(PANEL);
-  rotacion = setInterval(() => mostrarPanel(orden[(orden.indexOf(clavePanel) + 1) % orden.length]), 6000);
-}
-
-/* --- Tarjetas de servicio: mostrar / ocultar "Qué incluye" --- */
-document.querySelectorAll('.alternar-servicio').forEach((boton) => {
-  boton.addEventListener('click', () => {
-    const tarjeta = boton.closest('.servicio');
-    const detalle = document.getElementById(boton.getAttribute('aria-controls'));
-    const abrir = detalle.hidden;
-    detalle.hidden = !abrir;
-    boton.setAttribute('aria-expanded', String(abrir));
-    tarjeta.dataset.abierto = String(abrir);
-  });
-});
-
-/* --- Copiar teléfono y correo --- */
-[['copiar-telefono', 'telefono'], ['copiar-correo', 'correo']].forEach(([idBoton, idTexto]) => {
-  document.getElementById(idBoton).addEventListener('click', (e) => {
-    const elemento = document.getElementById(idTexto);
-    const boton = e.currentTarget;
-    navigator.clipboard.writeText(elemento.textContent.trim())
-      .then(() => { boton.textContent = 'Copiado'; setTimeout(() => (boton.textContent = 'Copiar'), 1800); })
-      .catch(() => { const r = document.createRange(); r.selectNodeContents(elemento); getSelection().removeAllRanges(); getSelection().addRange(r); });
-  });
-});
-
-/* --- Formulario de contacto ---
-   Las consultas llegan por WhatsApp al número de WHATSAPP (formato internacional, sin "+").
-   Si en el futuro se suma un servicio de envío (Formspree, PHP propio, etc.),
-   se carga su URL en FORM_ENDPOINT y el formulario lo usa en lugar de WhatsApp. */
-const WHATSAPP = '5491165641856';
-const FORM_ENDPOINT = '';
-const formulario = document.getElementById('formulario');
-const estado = document.getElementById('estado-formulario');
-
-function validarCampo(campo) {
-  let valido = campo.checkValidity();
-  if (campo.type === 'email') valido = valido && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(campo.value.trim());
-  if (campo.required && !campo.value.trim()) valido = false;
-  campo.setAttribute('aria-invalid', String(!valido));
-  const error = campo.parentElement.querySelector('.error');
-  if (error) error.hidden = valido;
-  return valido;
-}
-formulario.querySelectorAll('[required]').forEach((c) => {
-  c.addEventListener('blur', () => validarCampo(c));
-  c.addEventListener('input', () => { if (c.getAttribute('aria-invalid') === 'true') validarCampo(c); });
-});
-
-formulario.addEventListener('submit', async (e) => {
+$('#contactForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const campos = [...formulario.querySelectorAll('[required]')];
-  const validos = campos.map(validarCampo);
-  if (validos.includes(false)) {
-    campos[validos.indexOf(false)].focus();
-    return;
-  }
-  const datos = Object.fromEntries(new FormData(formulario));
-  estado.hidden = false;
-
-  if (!FORM_ENDPOINT) {
-    // Arma el mensaje y abre WhatsApp con el texto listo para enviar
-    const texto = [
-      `Hola KlabSoft, soy ${datos.nombre}${datos.empresa ? ' de ' + datos.empresa : ''}.`,
-      `Servicio: ${datos.servicio}`,
-      `¿Cuándo quiero empezar?: ${datos.plazo}`,
-      `Mi correo: ${datos.email}`,
-      '',
-      datos.mensaje,
-    ].join('\n');
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
-    const enlace = document.createElement('a');
-    enlace.href = url; enlace.target = '_blank'; enlace.rel = 'noopener';
-    enlace.click();
-
-    estado.className = 'mt-4 rounded-lg border border-[#25d366]/40 bg-[#25d366]/10 p-3 text-sm text-texto';
-    estado.innerHTML = `Abrimos WhatsApp con tu consulta, ${datos.nombre.split(' ')[0]}. Tocá <b>Enviar</b> en WhatsApp para mandarla. ` +
-      `Si no se abrió, <a href="${url}" target="_blank" rel="noopener" class="font-semibold text-[#25d366] underline">tocá acá</a>.`;
-    return;
-  }
-
-  const boton = formulario.querySelector('[type="submit"]');
-  boton.disabled = true; boton.textContent = 'Enviando…';
+  const form = e.target, btn = form.querySelector('button'), st = $('#f-status');
+  const n = $('#f-name'), em = $('#f-mail'), m = $('#f-msg');
+  const okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+  [[n, n.value.trim()], [em, okMail], [m, m.value.trim()]].forEach(([f, ok]) => f.style.borderColor = ok ? '' : 'var(--coral)');
+  if (!n.value.trim() || !okMail || !m.value.trim()) { st.textContent = 'Completá nombre, un email válido y tu idea.'; st.style.color = 'var(--coral2)'; return; }
+  if ($('#f-honey').value) return;                      // bot
+  const svc = $('#f-svc').value;
+  btn.disabled = true; btn.style.opacity = .7; st.style.color = ''; st.textContent = 'Enviando…';
   try {
-    const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(datos) });
-    if (!r.ok) throw new Error(r.status);
-    formulario.reset();
-    estado.className = 'mt-4 rounded-lg border border-ok/40 bg-ok/10 p-3 text-sm text-ok';
-    estado.textContent = '¡Gracias! Recibimos tu consulta y te respondemos en menos de 48 horas hábiles.';
-  } catch {
-    estado.className = 'mt-4 rounded-lg border border-coral/40 bg-coral/10 p-3 text-sm text-coral';
-    estado.textContent = 'No pudimos enviar la consulta. Revisá tu conexión y probá de nuevo, o escribinos por WhatsApp al +54 9 11 6564-1856 o a comercial@klabsoftware.com.';
-  } finally {
-    boton.disabled = false; boton.textContent = 'Enviar consulta';
+    const r = await fetch(`https://formsubmit.co/ajax/${CONFIG.email}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `Nueva consulta web: ${svc} - ${n.value.trim()}`, _template: 'table', _replyto: em.value.trim(),
+        Nombre: n.value.trim(), Empresa: $('#f-biz').value.trim() || '-', Email: em.value.trim(),
+        Telefono: $('#f-tel').value.trim() || '-', Servicio: svc, Mensaje: m.value.trim()
+      })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || String(d.success) === 'false') throw new Error(d.message || r.status);
+    form.reset(); st.textContent = '¡Gracias! Recibimos tu consulta y te respondemos a la brevedad.'; st.style.color = 'var(--teal2)';
+  } catch (err) {
+    st.innerHTML = `No pudimos enviar el mensaje. Escribinos directo a <a href="mailto:${CONFIG.email}" style="color:var(--teal2)">${CONFIG.email}</a>.`; st.style.color = 'var(--coral2)';
+  } finally { btn.disabled = false; btn.style.opacity = ''; }
+});
+$('#year').textContent = new Date().getFullYear();
+
+/* loader */
+addEventListener('load', () => setTimeout(() => $('#loader').classList.add('done'), 350));
+setTimeout(() => $('#loader').classList.add('done'), 3000);
+
+/* header, progreso, menú */
+const header = $('header'), prog = $('#progress');
+const onScroll = () => {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  header.classList.toggle('scrolled', y > 30);
+  prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+  if (!reduce) heroMedia.style.transform = `translate3d(${mx * -14}px, ${y * 0.25 + my * -10}px, 0)`;
+};
+$('.burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+$$('.nav ul a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+
+/* hero: brillo sobre la esfera coral (sigue la imagen en cualquier tamaño) */
+const heroMedia = $('#heroMedia'), heroImg = $('#heroImg'), glow = $('#sphereGlow');
+const SPHERE = { x: 800 / 1193, y: 207 / 672 };
+function placeGlow() {
+  const W = heroMedia.clientWidth, H = heroMedia.clientHeight, iw = heroImg.naturalWidth || 1193, ih = heroImg.naturalHeight || 672;
+  const s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s;
+  const pos = getComputedStyle(heroImg).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+  glow.style.left = (W - dw) * pos[0] + SPHERE.x * dw + 'px';
+  glow.style.top = (H - dh) * pos[1] + SPHERE.y * dh + 'px';
+}
+heroImg.complete ? placeGlow() : heroImg.addEventListener('load', placeGlow);
+addEventListener('resize', placeGlow);
+
+/* mouse: parallax + cursor glow */
+let mx = 0, my = 0;
+const cg = $('#cursor-glow');
+if (fine && !reduce) addEventListener('pointermove', e => {
+  mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+  cg.style.opacity = 1; cg.style.left = e.clientX + 'px'; cg.style.top = e.clientY + 'px';
+  if (scrollY < innerHeight) onScroll();
+});
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* texto rotativo */
+const words = ['sitios web', 'apps móviles', 'software a medida', 'tiendas online', 'automatizaciones con IA'];
+const rot = $('#rotator');
+if (!reduce) (async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let i = 0;
+  for (;;) {
+    await wait(2200);
+    const w = words[i];
+    for (let k = w.length; k >= 0; k--) { rot.textContent = w.slice(0, k); await wait(38); }
+    i = (i + 1) % words.length;
+    const nw = words[i];
+    for (let k = 1; k <= nw.length; k++) { rot.textContent = nw.slice(0, k); await wait(65); }
   }
+})();
+
+/* partículas del hero */
+(() => {
+  if (reduce) return;
+  const c = $('#particles'), ctx = c.getContext('2d');
+  let W, H, pts = [], dpr = Math.min(devicePixelRatio || 1, 2), mouse = { x: -999, y: -999 }, running = true;
+  const resize = () => {
+    W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(90, Math.floor(W * H / 16000));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .4, warm: Math.random() < .12 }));
+  };
+  resize(); addEventListener('resize', resize);
+  c.parentElement.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
+  c.parentElement.addEventListener('pointerleave', () => mouse.x = mouse.y = -999);
+  new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) requestAnimationFrame(tick); }).observe(c);
+  function tick() {
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+      if (d < 120) { p.x += dx / d * 1.2; p.y += dy / d * 1.2; }
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7);
+      ctx.fillStyle = p.warm ? 'rgba(255,140,110,.85)' : 'rgba(110,240,225,.75)'; ctx.fill();
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 115) { ctx.strokeStyle = `rgba(63,224,208,${(1 - d / 115) * .22})`; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+/* marquee: duplicar contenido para loop continuo */
+const mq = $('#marquee'); mq.innerHTML += mq.innerHTML;
+
+/* aparición al hacer scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+$$('.reveal').forEach(el => io.observe(el));
+
+/* proceso: video del cangrejo; se ilumina el paso donde está el cangrejo */
+(() => {
+  const v = $('#procVideo'), steps = [...$$('.step')];
+  steps.forEach(s => s.classList.add('lit'));
+  if (reduce) { v.removeAttribute('loop'); return; }
+  // el video va y vuelve (boomerang de 2 x 15 s): posición del cangrejo según el tiempo
+  const stepAt = T => { const t = T < 15 ? T : 30 - T; return t < 5.5 ? 2 : t < 9.5 ? 1 : 0; };
+  let last = -1;
+  v.addEventListener('timeupdate', () => {
+    const cur = stepAt(v.currentTime);
+    if (cur !== last) { steps.forEach((s, i) => s.classList.toggle('active', i === cur)); last = cur; }
+  });
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .25 }).observe(v);
+})();
+
+/* tarjetas 3D + luz que sigue al mouse */
+if (fine && !reduce) $$('.tilt').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+    card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
+    card.style.transform = `perspective(900px) rotateX(${(.5 - y) * 8}deg) rotateY(${(x - .5) * 10}deg) translateY(-6px)`;
+  });
+  card.addEventListener('pointerleave', () => card.style.transform = '');
 });
 
-/* --- Año del footer --- */
-document.getElementById('anio').textContent = new Date().getFullYear();
+/* botones magnéticos */
+if (fine && !reduce) $$('.magnetic').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+  b.addEventListener('pointerleave', () => b.style.transform = '');
+});
+
+/* video */
+const vid = $('#introVideo'), vbox = $('#videoBox');
+$('#playBtn').addEventListener('click', () => { vid.controls = true; vid.play(); vbox.classList.add('playing'); });
+vid.addEventListener('ended', () => { vbox.classList.remove('playing'); vid.controls = false; });
 </script>
 </body>
 </html>
