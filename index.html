@@ -265,6 +265,28 @@ footer{border-top:1px solid var(--line);padding:50px 0 34px;background:#040d14}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
 /* ---------- responsive ---------- */
+/* ---- Drone ---- */
+.drone{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line);min-height:clamp(520px,70vh,680px);display:flex;align-items:flex-end;isolation:isolate}
+.drone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.drone::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,17,26,.94) 0%,rgba(5,17,26,.72) 38%,rgba(5,17,26,.1) 72%),linear-gradient(0deg,rgba(5,17,26,.9) 0%,transparent 45%)}
+.drone-hud{position:absolute;inset:22px;pointer-events:none;font:600 .72rem/1 var(--font);letter-spacing:.18em;color:rgba(232,243,244,.85)}
+.drone-hud i{position:absolute;width:34px;height:34px;border:2px solid rgba(232,243,244,.7)}
+.drone-hud i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.drone-hud i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.drone-hud i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.drone-hud i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.drone-hud .rec{position:absolute;top:12px;right:52px;display:flex;align-items:center;gap:.5rem}
+.drone-hud .rec::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff4b4b;box-shadow:0 0 10px #ff4b4b;animation:blink 1.2s steps(2) infinite}
+.drone-hud .alt{position:absolute;bottom:12px;right:52px;opacity:.75}
+@keyframes blink{50%{opacity:0}}
+.drone-body{position:relative;padding:clamp(28px,5vw,64px);max-width:620px}
+.drone-body h2{font-size:clamp(1.9rem,4.2vw,3.2rem);margin:.9rem 0 1rem}
+.drone-body p{color:#c3d6da;font-size:1.05rem}
+.drone-pts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1.6rem 0 1.8rem}
+.drone-pts span{display:flex;gap:.6rem;align-items:flex-start;padding:.8rem .9rem;border-radius:14px;background:rgba(5,17,26,.55);border:1px solid var(--line);backdrop-filter:blur(6px);font-size:.92rem;color:var(--text)}
+.drone-pts svg{flex:none;width:20px;height:20px;color:var(--teal2)}
+.drone-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.drone-case{font-size:.85rem;color:var(--muted)}
+.drone-case a{color:var(--teal2)}
+@media (max-width:600px){.drone-body{padding-top:76px}.drone-pts{grid-template-columns:1fr}.drone-hud .alt{display:none}.drone::before{background:linear-gradient(0deg,rgba(5,17,26,.96) 0%,rgba(5,17,26,.8) 60%,rgba(5,17,26,.3) 100%)}}
 @media (max-width:1000px){
   .services{grid-template-columns:1fr 1fr}
   .qa-grid,.about,.contact-grid{grid-template-columns:1fr}
@@ -308,6 +330,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 34px;background:#040d14}
     <a href="#inicio" class="logo" aria-label="Klab Soft, inicio"><img src="logo-white.png" alt="Klab Soft · KnowledgeLab Software"></a>
     <ul>
       <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#drone">Drone</a></li>
       <li><a href="#proceso">Proceso</a></li>
       <li><a href="#planes">Planes</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
@@ -404,6 +427,31 @@ footer{border-top:1px solid var(--line);padding:50px 0 34px;background:#040d14}
           <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>En todos los dispositivos</b><span>Celular, tablet y computadora, en distintos navegadores.</span></div></div>
           <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><div><b>Seguro desde el día uno</b><span>Certificado HTTPS y buenas prácticas de seguridad.</span></div></div>
           <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><div><b>Acompañamiento</b><span>Seguimos con vos después del lanzamiento.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DRONE ================= -->
+<section class="sec" id="drone" style="padding-top:0">
+  <div class="wrap">
+    <div class="drone reveal">
+      <video id="droneVideo" src="drone.mp4" poster="drone-poster.jpg" muted loop playsinline preload="none" aria-label="Toma aérea con drone de una planta industrial, filmada para el sitio de un cliente"></video>
+      <div class="drone-hud" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec">REC · 4K</span><span class="alt">ALT 80 M</span></div>
+      <div class="drone-body">
+        <span class="eyebrow">Diferencial Klab</span>
+        <h2>Tu negocio, <span class="grad">visto desde el aire</span>.</h2>
+        <p>Filmamos con drone tu local, tu planta o tu obra y lo usamos en tu sitio web. Nada de fotos de banco de imágenes: tus clientes ven tu lugar real, en movimiento, desde el primer segundo.</p>
+        <div class="drone-pts">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Tomas aéreas reales de tu negocio</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Video de portada optimizado para web</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Se ve fluido en celular y computadora</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Más confianza que cualquier foto de stock</span>
+        </div>
+        <div class="drone-cta">
+          <a href="#contacto" class="btn btn-primary magnetic" data-servicio="Sitio web con video de drone">Quiero mi sitio con drone</a>
+          <span class="drone-case">Caso real: <a href="https://diegolegui7.github.io/pulsepro/" target="_blank" rel="noopener">PulsePro, ingeniería industrial ↗</a></span>
         </div>
       </div>
     </div>
@@ -573,7 +621,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 34px;background:#040d14}
       <input type="text" id="f-honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="field"><label for="f-svc">¿Qué necesitás?</label>
         <select id="f-svc">
-          <option>Sitio web</option><option>Tienda online</option><option>App móvil</option><option>Software a medida</option><option>Automatización e IA</option><option>Testing y QA</option><option>Todavía no sé, quiero asesoramiento</option>
+          <option>Sitio web</option><option>Tienda online</option><option>App móvil</option><option>Software a medida</option><option>Automatización e IA</option><option>Testing y QA</option><option>Sitio web con video de drone</option><option>Todavía no sé, quiero asesoramiento</option>
         </select>
       </div>
       <div class="field"><label for="f-msg">Contanos tu idea</label><textarea id="f-msg" required placeholder="¿De qué se trata tu proyecto?"></textarea></div>
@@ -774,6 +822,12 @@ if (fine && !reduce) $$('.magnetic').forEach(b => {
 const vid = $('#introVideo'), vbox = $('#videoBox');
 $('#playBtn').addEventListener('click', () => { vid.controls = true; vid.play(); vbox.classList.add('playing'); });
 vid.addEventListener('ended', () => { vbox.classList.remove('playing'); vid.controls = false; });
+
+// video de drone: se reproduce solo cuando está a la vista
+(() => {
+  const v = $('#droneVideo'); if (!v) return;
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .2 }).observe(v);
+})();
 </script>
 </body>
 </html>
