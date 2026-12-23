@@ -436,7 +436,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 34px;background:#040d14}
 <section class="sec" id="drone" style="padding-top:0">
   <div class="wrap">
     <div class="drone reveal">
-      <video id="droneVideo" src="drone.mp4" poster="drone-poster.jpg" muted loop playsinline preload="none" aria-label="Toma aérea con drone de una planta industrial, filmada para el sitio de un cliente"></video>
+      <video id="droneVideo" src="drone.mp4" poster="drone-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Toma aérea con drone de una planta industrial, filmada para el sitio de un cliente"></video>
       <div class="drone-hud" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec">REC · 4K</span><span class="alt">ALT 80 M</span></div>
       <div class="drone-body">
         <span class="eyebrow">Diferencial Klab</span>
@@ -825,7 +825,8 @@ vid.addEventListener('ended', () => { vbox.classList.remove('playing'); vid.cont
 // video de drone: se reproduce solo cuando está a la vista
 (() => {
   const v = $('#droneVideo'); if (!v) return;
-  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .2 }).observe(v);
+  v.muted = true; v.play().catch(() => {});
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .05 }).observe(v);
 })();
 </script>
 </body>
