@@ -617,6 +617,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 34px;background:#040d14}
         <div class="field"><label for="f-mail">Email</label><input id="f-mail" type="email" required autocomplete="email" placeholder="tu@email.com"></div>
         <div class="field"><label for="f-tel">Teléfono / WhatsApp</label><input id="f-tel" type="tel" autocomplete="tel" placeholder="Opcional"></div>
       </div>
+      <div class="field"><label for="f-doc">CUIT, CUIL o DNI</label><input id="f-doc" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Opcional"></div>
       <input type="text" id="f-honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="field"><label for="f-svc">¿Qué necesitás?</label>
         <select id="f-svc">
@@ -648,6 +649,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 34px;background:#040d14}
 /* CONFIGURACIÓN: todos los contactos van a este email */
 const CONFIG = {
   email: 'comercial@klabsoftware.com',
+  crm: 'https://klab-crm.onrender.com/api/consulta',
   instagram: 'https://www.instagram.com/klab.soft/'
 };
 
@@ -663,6 +665,9 @@ $$('[data-servicio]').forEach(a => a.addEventListener('click', () => {
   const v = a.dataset.servicio, sel = $('#f-svc');
   [...sel.options].forEach(o => { if (o.text === v) sel.value = v; });
 }));
+// Un identificador por consulta: si se reenvía, el CRM no abre dos casos.
+const nuevoId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+let consultaId = nuevoId();
 $('#contactForm').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target, btn = form.querySelector('button'), st = $('#f-status');
@@ -672,19 +677,37 @@ $('#contactForm').addEventListener('submit', async e => {
   if (!n.value.trim() || !okMail || !m.value.trim()) { st.textContent = 'Completá nombre, un email válido y tu idea.'; st.style.color = 'var(--coral2)'; return; }
   if ($('#f-honey').value) return;                      // bot
   const svc = $('#f-svc').value;
+  const campos = { nombre: n, documento: $('#f-doc'), mail: em, telefono: $('#f-tel'), consulta: m };
+  Object.values(campos).forEach(f => f.style.borderColor = '');
   btn.disabled = true; btn.style.opacity = .7; st.style.color = ''; st.textContent = 'Enviando…';
   try {
-    const r = await fetch(`https://formsubmit.co/ajax/${CONFIG.email}`, {
+    // La consulta entra al CRM. Al mail va una copia, que también cubre si el CRM no responde.
+    let caso = null;
+    try {
+      const c = await fetch(CONFIG.crm, {
+        method: 'POST', signal: AbortSignal.timeout(12000), headers: { 'Content-Type': 'application/json', 'X-Klab': '1' },
+        body: JSON.stringify({ id: consultaId, de: 'web', area: 'ventas', nombre: n.value, empresa: $('#f-biz').value, documento: campos.documento.value, mail: em.value, telefono: campos.telefono.value, consulta: `${svc}: ${m.value.trim()}` })
+      });
+      const j = await c.json().catch(() => ({}));
+      if (c.status === 400 && campos[j.campo]) {
+        st.textContent = j.error; st.style.color = 'var(--coral2)'; campos[j.campo].style.borderColor = 'var(--coral)'; campos[j.campo].focus(); return;
+      }
+      if (c.ok) caso = j.caso;
+    } catch {}
+    const copia = fetch(`https://formsubmit.co/ajax/${CONFIG.email}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         _subject: `Nueva consulta web: ${svc} - ${n.value.trim()}`, _template: 'table', _replyto: em.value.trim(),
         Nombre: n.value.trim(), Empresa: $('#f-biz').value.trim() || '-', Email: em.value.trim(),
-        Telefono: $('#f-tel').value.trim() || '-', Servicio: svc, Mensaje: m.value.trim()
+        Telefono: $('#f-tel').value.trim() || '-', Documento: campos.documento.value.trim() || '-', Servicio: svc, Mensaje: m.value.trim(), 'Caso en el CRM': caso ? `#${caso}` : 'No entró: cargar a mano'
       })
+    }).then(async r => {
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || String(d.success) === 'false') throw new Error(d.message || r.status);
     });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok || String(d.success) === 'false') throw new Error(d.message || r.status);
-    form.reset(); st.textContent = '¡Gracias! Recibimos tu consulta y te respondemos a la brevedad.'; st.style.color = 'var(--teal2)';
+    if (caso) copia.catch(() => {}); else await copia;
+    consultaId = nuevoId();
+    form.reset(); st.textContent = `¡Gracias! Recibimos tu consulta y te respondemos a la brevedad.${caso ? ` Tu número de caso es ${caso}.` : ''}`; st.style.color = 'var(--teal2)';
   } catch (err) {
     st.innerHTML = `No pudimos enviar el mensaje. Escribinos directo a <a href="mailto:${CONFIG.email}" style="color:var(--teal2)">${CONFIG.email}</a>.`; st.style.color = 'var(--coral2)';
   } finally { btn.disabled = false; btn.style.opacity = ''; }
