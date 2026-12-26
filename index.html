@@ -627,7 +627,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 34px;background:#040d14}
       <div class="field"><label for="f-msg">Contanos tu idea</label><textarea id="f-msg" required placeholder="¿De qué se trata tu proyecto?"></textarea></div>
       <button class="btn btn-primary" type="submit">Enviar consulta
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <small id="f-status">Te respondemos a la brevedad en tu email.</small>
+      <small id="f-status">Te respondemos por mail y, si dejás tu número, también por WhatsApp.</small>
     </form>
   </div>
 </section>
@@ -707,7 +707,8 @@ $('#contactForm').addEventListener('submit', async e => {
     });
     if (caso) copia.catch(() => {}); else await copia;
     consultaId = nuevoId();
-    form.reset(); st.textContent = `¡Gracias! Recibimos tu consulta y te respondemos a la brevedad.${caso ? ` Tu número de caso es ${caso}.` : ''}`; st.style.color = 'var(--teal2)';
+    const tel = campos.telefono.value.trim(), como = [tel && `por WhatsApp al ${tel}`, `por mail a ${em.value.trim()}`].filter(Boolean).join(' y ');
+    form.reset(); st.textContent = `¡Gracias! Recibimos tu consulta.${caso ? ` Tu número de caso es ${caso}.` : ''} Nos vamos a contactar con vos ${como}.`; st.style.color = 'var(--teal2)';
   } catch (err) {
     st.innerHTML = `No pudimos enviar el mensaje. Escribinos directo a <a href="mailto:${CONFIG.email}" style="color:var(--teal2)">${CONFIG.email}</a>.`; st.style.color = 'var(--coral2)';
   } finally { btn.disabled = false; btn.style.opacity = ''; }
